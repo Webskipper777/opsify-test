@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import BookingDialog from "./BookingDialog";
 
 const Navbar = () => {
   return (
@@ -7,7 +8,7 @@ const Navbar = () => {
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="#" className="text-2xl font-bold text-foreground">
-            Your<span className="text-primary">Agency</span>
+            Opsify<span className="text-primary"> DGTL</span>
           </a>
 
           {/* Navigation Links */}
@@ -35,9 +36,11 @@ const Navbar = () => {
           </ul>
 
           {/* CTA Button */}
-          <Button variant="default" size="default">
-            Book a Call
-          </Button>
+          <BookingDialog>
+            <Button variant="default" size="default">
+              Book a Call
+            </Button>
+          </BookingDialog>
         </nav>
       </div>
     </header>

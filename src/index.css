@@ -147,6 +147,36 @@
   }
 }
 
+  /* Phone input styling for dark theme */
+  .phone-input-custom {
+    @apply flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background;
+  }
+
+  .phone-input-custom:focus-within {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  .phone-input-custom input {
+    @apply bg-transparent border-none outline-none flex-1 text-foreground placeholder:text-muted-foreground;
+  }
+
+  .phone-input-custom .PhoneInputCountry {
+    @apply mr-2;
+  }
+
+  .phone-input-custom .PhoneInputCountrySelect {
+    @apply bg-transparent border-none text-foreground cursor-pointer;
+  }
+
+  .phone-input-custom .PhoneInputCountrySelectArrow {
+    @apply text-muted-foreground;
+  }
+
+  /* Phone input dropdown styling */
+  .PhoneInputCountrySelect option {
+    @apply bg-card text-foreground;
+  }
+
 @layer utilities {
   .animate-float {
     animation: float 6s ease-in-out infinite;

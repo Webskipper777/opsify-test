@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import BookingDialog from "./BookingDialog";
 
 const Hero = () => {
   return (
@@ -23,10 +24,12 @@ const Hero = () => {
               that empower teams and give owners clear visibility on processes and results.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg">
-                Book Discovery Call
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <BookingDialog>
+                <Button size="lg">
+                  Book Discovery Call
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </BookingDialog>
               <Button variant="outline" size="lg">
                 See How It Works
               </Button>
