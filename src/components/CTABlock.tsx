@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import BookingDialog from "./BookingDialog";
 
 const CTABlock = () => {
   const benefits = [
@@ -19,9 +20,11 @@ const CTABlock = () => {
             Stop letting inefficient processes eat your profits. Start with a clarity call.
           </p>
           
-          <Button variant="hero" size="lg" className="mb-8">
-            Book Your Free Audit
-          </Button>
+          <BookingDialog>
+            <Button variant="hero" size="lg" className="mb-8">
+              Book Your Free Audit
+            </Button>
+          </BookingDialog>
 
           <div className="flex flex-wrap justify-center gap-6 text-white/70 text-sm">
             {benefits.map((benefit, index) => (
