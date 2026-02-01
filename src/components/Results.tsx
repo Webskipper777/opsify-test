@@ -1,57 +1,46 @@
-import { Clock, TrendingUp, Users, Target } from "lucide-react";
+import { Target, LineChart, Users } from "lucide-react";
 
-const results = [
+const valueProps = [
   {
-    icon: Clock,
-    metric: "60%",
-    label: "Time Saved",
-    description: "Average time reduction on operational tasks",
+    icon: Target,
+    title: "Strategy First",
+    description: "We start with deep understanding why the bottleneck exists in your business and only then move on to the design and implementation phases.",
   },
   {
-    icon: TrendingUp,
-    metric: "35%",
-    label: "Revenue Increase",
-    description: "Growth from streamlined client processes",
+    icon: LineChart,
+    title: "Measurable Results",
+    description: "Every system we build is tracked against clear metrics — time saved, leads generated, revenue impact. We define success with you.",
   },
   {
     icon: Users,
-    metric: "2x",
-    label: "Client Capacity",
-    description: "Handle more clients with same team size",
-  },
-  {
-    icon: Target,
-    metric: "90%",
-    label: "Focus Shift",
-    description: "From operations to business strategy",
+    title: "Eliminating Micromanagement",
+    description: "Freedom from micromanagement starts with empowered teams. We automate the chaos, then train your people to own the systems.",
   },
 ];
 
 const Results = () => {
   return (
-    <section id="results" className="py-24 relative">
+    <section id="results" className="py-24 relative bg-background/50">
       <div className="glow-purple top-0 right-0 opacity-30" />
 
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="section-label mb-4">Measurable Impact</p>
-          <h2 className="section-title mb-4">Results That Matter</h2>
+          <h2 className="section-title mb-4">Business Performance, Not Just Technology</h2>
           <p className="section-subtitle mx-auto">
-            Our clients see tangible improvements in efficiency, revenue, and strategic focus.
+            We focus on the metrics that matter to your bottom line.
           </p>
         </div>
 
-        {/* Results Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {results.map((result, index) => (
-            <div key={index} className="card-glow p-8 text-center group">
-              <div className="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/30 transition-colors">
-                <result.icon className="w-7 h-7 text-accent" />
+        {/* Value Props Grid */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {valueProps.map((prop, index) => (
+            <div key={index} className="card-glow p-8 group">
+              <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+                <prop.icon className="w-7 h-7 text-primary" />
               </div>
-              <p className="text-5xl font-bold text-foreground mb-2">{result.metric}</p>
-              <p className="text-lg font-semibold text-primary mb-2">{result.label}</p>
-              <p className="text-muted-foreground text-sm">{result.description}</p>
+              <h3 className="text-xl font-semibold text-foreground mb-3">{prop.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{prop.description}</p>
             </div>
           ))}
         </div>

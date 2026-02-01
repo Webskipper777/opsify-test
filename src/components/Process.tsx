@@ -1,23 +1,35 @@
-import { Search, Lightbulb, Rocket } from "lucide-react";
+import { Search, PenTool, Rocket, TestTube, HeartHandshake } from "lucide-react";
 
 const steps = [
   {
     icon: Search,
     number: "01",
-    title: "Discovery Audit",
-    description: "We start with a mini business audit call — not a technical discovery. We understand your real pain points and goals.",
+    title: "Discovery Call",
+    description: "A \"mini business audit\" call where we dive into your business, challenges, goals, teams, processes and toolset to identify areas for optimization.",
   },
   {
-    icon: Lightbulb,
+    icon: PenTool,
     number: "02",
-    title: "Solution Design",
-    description: "Based on our findings, we design workflows and automations that address your specific business needs.",
+    title: "Design Session",
+    description: "We visualize your current process and design the future system together. Identified process gaps, clear scope and success metrics.",
   },
   {
     icon: Rocket,
     number: "03",
     title: "Implementation",
-    description: "We build, test, and deploy your automated systems, ensuring everything works perfectly before handoff.",
+    description: "We build the solution in stages, delivering working systems early and improving them with your feedback.",
+  },
+  {
+    icon: TestTube,
+    number: "04",
+    title: "Test",
+    description: "Every automation is tested internally before it goes live to ensure stability and reliability.",
+  },
+  {
+    icon: HeartHandshake,
+    number: "05",
+    title: "Go-Live & Support",
+    description: "We onboard your team, and stay available for fine-tunings and support after implementation completed.",
   },
 ];
 
@@ -27,15 +39,14 @@ const Process = () => {
       <div className="section-container">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="section-label mb-4">Our Approach</p>
-          <h2 className="section-title mb-4">How We Work</h2>
+          <h2 className="section-title mb-4">Our Approach</h2>
           <p className="section-subtitle mx-auto">
-            Business-first methodology that ensures every solution delivers measurable impact.
+            A proven 5-step methodology to ensure success.
           </p>
         </div>
 
         {/* Process Steps */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-5 gap-6">
           {steps.map((step, index) => (
             <div key={index} className="relative">
               {/* Connector line */}
@@ -43,13 +54,13 @@ const Process = () => {
                 <div className="hidden md:block absolute top-16 left-full w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent -translate-x-1/2" />
               )}
               
-              <div className="card-glow p-8 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <step.icon className="w-8 h-8 text-primary" />
+              <div className="card-glow p-6 text-center h-full">
+                <div className="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                  <step.icon className="w-7 h-7 text-primary" />
                 </div>
-                <span className="text-5xl font-bold text-primary/20">{step.number}</span>
-                <h3 className="text-xl font-semibold text-foreground mt-2 mb-4">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                <span className="text-4xl font-bold text-primary/20">{step.number}</span>
+                <h3 className="text-lg font-semibold text-foreground mt-2 mb-3">{step.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
               </div>
             </div>
           ))}
