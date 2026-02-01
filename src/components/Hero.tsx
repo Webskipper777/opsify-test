@@ -15,13 +15,12 @@ const Hero = () => {
           <div className="animate-fade-in">
             <p className="section-label mb-4">Business Automation Agency</p>
             <h1 className="section-title mb-6">
-              Turn Operational{" "}
-              <span className="text-accent">Chaos</span> into{" "}
-              <span className="text-gradient">Predictable Growth</span>
+              Turn operational{" "}
+              <span className="text-accent">chaos</span> into{" "}
+              <span className="text-gradient">predictable business growth</span>
             </h1>
             <p className="section-subtitle mb-10">
-              We help agencies and businesses build automated workflows — with or without AI — 
-              that empower teams and give owners clear visibility on processes and results.
+              We simplify daily operations with reliable automation — freeing your team from repetitive work and you from micromanagement.
             </p>
             <div className="flex flex-wrap gap-4">
               <BookingDialog>
