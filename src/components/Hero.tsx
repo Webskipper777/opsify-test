@@ -37,15 +37,37 @@ const Hero = () => {
 
           {/* Visual */}
           <div className="relative animate-slide-in-right hidden lg:block">
-            <div className="card-glow p-8 h-[400px] flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="w-24 h-24 mx-auto rounded-2xl bg-primary/20 flex items-center justify-center">
-                  <svg className="w-12 h-12 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                  </svg>
+            <div className="card-glow h-[400px] rounded-2xl overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
+                alt="Workflow Dashboard"
+                className="h-full w-full object-cover opacity-80 mix-blend-overlay"
+              />
+              <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center px-6">
+                {/* New Lead - Active */}
+                <div className="bg-[#2D1B4E] px-6 py-4 rounded-xl border border-primary w-[80%] flex items-center justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                  <div className="flex gap-3 items-center">
+                    <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-background" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    </div>
+                    <span className="font-bold text-sm text-foreground">New Lead</span>
+                  </div>
+                  <div className="h-0.5 flex-grow bg-muted-foreground/30 mx-4 relative">
+                    <div className="absolute h-full w-1/2 bg-primary left-0" />
+                  </div>
+                  <span className="text-primary text-xs">Processing...</span>
                 </div>
-                <p className="text-2xl font-semibold text-foreground">Your Dashboard Preview</p>
-                <p className="text-muted-foreground">Visualize your automated workflows</p>
+                {/* CRM Enrich - Pending */}
+                <div className="bg-[#2D1B4E] px-6 py-4 rounded-xl border border-border/30 w-[80%] flex items-center justify-between opacity-70">
+                  <div className="flex gap-3 items-center">
+                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6" /></svg>
+                    </div>
+                    <span className="font-bold text-sm text-foreground">CRM Enrich</span>
+                  </div>
+                  <div className="h-0.5 flex-grow bg-muted-foreground/30 mx-4" />
+                  <span className="text-muted-foreground text-xs">Pending</span>
+                </div>
               </div>
             </div>
           </div>
