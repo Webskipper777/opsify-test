@@ -1,7 +1,18 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 import BookingDialog from "./BookingDialog";
 
+const navLinks = [
+  { href: "#solutions", label: "Solutions" },
+  { href: "#process", label: "Process" },
+  { href: "#technologies", label: "Technologies" },
+  { href: "#reviews", label: "Reviews" },
+];
+
 const Navbar = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border/50">
       <div className="section-container">
@@ -13,35 +24,54 @@ const Navbar = () => {
 
           {/* Navigation Links */}
           <ul className="hidden md:flex items-center gap-10">
-            <li>
-              <a href="#services" className="text-muted-foreground hover:text-primary transition-colors">
-                Services
-              </a>
-            </li>
-            <li>
-              <a href="#process" className="text-muted-foreground hover:text-primary transition-colors">
-                Process
-              </a>
-            </li>
-            <li>
-              <a href="#results" className="text-muted-foreground hover:text-primary transition-colors">
-                Results
-              </a>
-            </li>
-            <li>
-              <a href="#testimonials" className="text-muted-foreground hover:text-primary transition-colors">
-                Testimonials
-              </a>
-            </li>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
 
           {/* CTA Button */}
-          <BookingDialog>
-            <Button variant="default" size="default">
-              Book a Call
-            </Button>
-          </BookingDialog>
+          <div className="hidden md:block">
+            <BookingDialog>
+              <Button variant="default" size="default">
+                Book Free Audit
+              </Button>
+            </BookingDialog>
+          </div>
+
+          {/* Mobile menu button */}
+          <button
+            className="md:hidden text-foreground"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </nav>
+
+        {/* Mobile menu */}
+        {mobileOpen && (
+          <div className="md:hidden pb-6 space-y-4 animate-fade-in">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="block text-muted-foreground hover:text-primary transition-colors py-2"
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <BookingDialog>
+              <Button variant="default" size="default" className="w-full">
+                Book Free Audit
+              </Button>
+            </BookingDialog>
+          </div>
+        )}
       </div>
     </header>
   );

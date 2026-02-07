@@ -195,4 +195,17 @@
     0%, 100% { opacity: 0.6; }
     50% { opacity: 1; }
   }
+
+  .animate-scroll-logos {
+    animation: scroll-logos 30s linear infinite;
+  }
+
+  .animate-scroll-logos:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-logos {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 }

@@ -1,20 +1,20 @@
-import { Target, LineChart, Users } from "lucide-react";
+import { Target, LineChart, GraduationCap } from "lucide-react";
 
 const valueProps = [
   {
     icon: Target,
-    title: "Strategy First",
+    title: "Strategy",
     description: "We start with deep understanding why the bottleneck exists in your business and only then move on to the design and implementation phases.",
   },
   {
     icon: LineChart,
     title: "Measurable Results",
-    description: "Every system we build is tracked against clear metrics — time saved, leads generated, revenue impact. We define success with you.",
+    description: "Every system we build is tracked against clear metrics — time saved, leads generated, revenue impact. We define the success together with you.",
   },
   {
-    icon: Users,
-    title: "Eliminating Micromanagement",
-    description: "Freedom from micromanagement starts with empowered teams. We automate the chaos, then train your people to own the systems.",
+    icon: GraduationCap,
+    title: "Tailored Onboarding",
+    description: "We offer live/recorded training to support change management and drive workflow, process, and technology adoption across your team.",
   },
 ];
 
@@ -26,9 +26,9 @@ const Results = () => {
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="section-title mb-4">Business Performance, Not Just Technology</h2>
+          <h2 className="section-title mb-4">Why Clients Choose Us</h2>
           <p className="section-subtitle mx-auto">
-            We focus on the metrics that matter to your bottom line.
+            Three pillars that we have in each project we deliver.
           </p>
         </div>
 

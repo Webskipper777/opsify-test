@@ -38,7 +38,7 @@ const techStack = ["n8n", "HubSpot", "Asana", "Lovable", "OpenAI", "Gemini"];
 
 const ServicesDetail = () => {
   return (
-    <section id="services" className="py-24 relative bg-background/50">
+    <section id="technologies" className="py-24 relative bg-background/50">
       <div className="section-container">
         {/* Header */}
         <div className="text-center mb-16">
