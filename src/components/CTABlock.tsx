@@ -5,7 +5,7 @@ import BookingDialog from "./BookingDialog";
 const CTABlock = () => {
   const benefits = [
     "No commitment required",
-    "30-min deep dive",
+    "60-min deep dive",
     "Actionable insights",
   ];
 
@@ -22,7 +22,7 @@ const CTABlock = () => {
           
           <BookingDialog>
             <Button variant="hero" size="lg" className="mb-8">
-              Book Your Free Audit
+              Book Free Audit
             </Button>
           </BookingDialog>
 

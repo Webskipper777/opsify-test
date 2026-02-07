@@ -21,7 +21,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-24 relative">
+    <section id="reviews" className="py-24 relative">
       <div className="section-container">
         {/* Header */}
         <div className="text-center mb-16">

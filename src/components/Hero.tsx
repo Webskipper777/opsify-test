@@ -13,24 +13,23 @@ const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Content */}
           <div className="animate-fade-in">
-            <p className="section-label mb-4">Business Automation Agency</p>
             <h1 className="section-title mb-6">
               Turn operational{" "}
               <span className="text-accent">chaos</span> into{" "}
-              <span className="text-gradient">predictable business growth</span>
+              <span className="text-gradient">reliable workflow</span>
             </h1>
             <p className="section-subtitle mb-10">
-              We simplify daily operations with reliable automation — freeing your team from repetitive work and you from micromanagement.
+              We are simplifying your daily business operations with automations and AI — freeing you and your team from repetitive work and operational overload.
             </p>
             <div className="flex flex-wrap gap-4">
               <BookingDialog>
                 <Button size="lg">
-                  Book Discovery Call
+                  Book Free Audit
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </BookingDialog>
-              <Button variant="outline" size="lg">
-                See How It Works
+              <Button variant="outline" size="lg" asChild>
+                <a href="#solutions">View Cases</a>
               </Button>
             </div>
           </div>
@@ -44,11 +43,22 @@ const Hero = () => {
                 className="h-full w-full object-cover opacity-80 mix-blend-overlay"
               />
               <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center px-6">
+                {/* Time Saved badge */}
+                <div className="absolute top-4 left-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2">
+                  <div className="w-6 h-6 bg-accent rounded-full flex items-center justify-center">
+                    <svg className="w-3 h-3 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-foreground">Time Saved</p>
+                    <p className="text-xs text-accent">+24 hrs/week</p>
+                  </div>
+                </div>
+
                 {/* New Lead - Active */}
                 <div className="bg-[#2D1B4E] px-6 py-4 rounded-xl border border-primary w-[80%] flex items-center justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                   <div className="flex gap-3 items-center">
                     <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
-                      <svg className="w-4 h-4 text-background" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                      <svg className="w-4 h-4 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                     </div>
                     <span className="font-bold text-sm text-foreground">New Lead</span>
                   </div>
@@ -67,6 +77,17 @@ const Hero = () => {
                   </div>
                   <div className="h-0.5 flex-grow bg-muted-foreground/30 mx-4" />
                   <span className="text-muted-foreground text-xs">Pending</span>
+                </div>
+
+                {/* Revenue badge */}
+                <div className="absolute bottom-4 right-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2">
+                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                    <svg className="w-3 h-3 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-foreground">Revenue</p>
+                    <p className="text-xs text-primary">+32% Growth</p>
+                  </div>
                 </div>
               </div>
             </div>

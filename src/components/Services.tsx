@@ -3,33 +3,33 @@ import { Handshake, Megaphone, Clapperboard, HeadsetIcon, Brain, Plug } from "lu
 const solutions = [
   {
     icon: Handshake,
-    title: "Sales Automation",
-    description: "Streamline lead nurturing and closing processes.",
+    title: "Sales Workflows",
+    description: "Set up lead generation and qualification, streamline your pipeline, automate follow-ups, and ensure no lead is ever left behind.",
   },
   {
     icon: Megaphone,
-    title: "Marketing Workflows",
-    description: "Automate campaigns and tracking seamlessly.",
-  },
-  {
-    icon: Clapperboard,
-    title: "Production Operations",
-    description: "Content production, distribution, and project management.",
+    title: "Marketing Automation",
+    description: "Automate campaign launches, social posting, and performance tracking across multiple channels.",
   },
   {
     icon: HeadsetIcon,
-    title: "Service Operations",
-    description: "Enhance support efficiency and client satisfaction.",
+    title: "Customer Success Ops",
+    description: "Automate ticketing, client onboarding, and support workflows to deliver 5-star experiences at scale.",
+  },
+  {
+    icon: Clapperboard,
+    title: "Production Workflows",
+    description: "Content production and distribution, project management. Keep teams focused on value creation.",
   },
   {
     icon: Brain,
-    title: "AI & Automation",
-    description: "AI agents, chatbots, and intelligent automation.",
+    title: "AI Agents & Chatbots",
+    description: "AI and intelligent automation workflows. Deploy smart assistants that work 24/7.",
   },
   {
     icon: Plug,
     title: "Integrations",
-    description: "Cross-service connections and custom API development.",
+    description: "Cross-service and custom API. Unify your disconnected tools into a reliable single source of truth.",
   },
 ];
 
@@ -41,7 +41,7 @@ const Services = () => {
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="section-title mb-4">How We Transform Your Operations</h2>
+          <h2 className="section-title mb-4">How We Transform Your Business</h2>
           <p className="section-subtitle mx-auto">
             Comprehensive automation solutions for every aspect of your agency.
           </p>

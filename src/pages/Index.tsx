@@ -1,11 +1,14 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Results from "@/components/Results";
+import ExpertiseSlider from "@/components/ExpertiseSlider";
 import Services from "@/components/Services";
+import Results from "@/components/Results";
 import Process from "@/components/Process";
 import ServicesDetail from "@/components/ServicesDetail";
 import Testimonials from "@/components/Testimonials";
 import CTABlock from "@/components/CTABlock";
+import LeadGenForm from "@/components/LeadGenForm";
+import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -14,11 +17,15 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
+        <ExpertiseSlider />
         <Results />
         <Services />
         <Process />
         <ServicesDetail />
         <Testimonials />
+        <CTABlock />
+        <LeadGenForm />
+        <FAQ />
         <CTABlock />
       </main>
       <Footer />

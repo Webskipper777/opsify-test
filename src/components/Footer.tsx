@@ -1,4 +1,12 @@
-import { Mail } from "lucide-react";
+import { Linkedin } from "lucide-react";
+
+const footerLinks = [
+  { href: "#", label: "Home" },
+  { href: "#solutions", label: "Solutions" },
+  { href: "#process", label: "Process" },
+  { href: "#technologies", label: "Technologies" },
+  { href: "#reviews", label: "Reviews" },
+];
 
 const Footer = () => {
   return (
@@ -20,25 +28,30 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-3">
-              <li><a href="#services" className="text-muted-foreground hover:text-primary transition-colors">Services</a></li>
-              <li><a href="#process" className="text-muted-foreground hover:text-primary transition-colors">Process</a></li>
-              <li><a href="#results" className="text-muted-foreground hover:text-primary transition-colors">Results</a></li>
-              <li><a href="#testimonials" className="text-muted-foreground hover:text-primary transition-colors">Testimonials</a></li>
+              {footerLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Contact */}
+        {/* Bottom */}
         <div className="pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} Opsify DGTL. All rights reserved.
           </p>
-          <a 
-            href="mailto:mike@opsify.biz" 
+          <a
+            href="https://www.linkedin.com/in/denys-fakhriian/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
           >
-            <Mail className="w-4 h-4 text-primary" />
-            mike@opsify.biz
+            <Linkedin className="w-5 h-5 text-primary" />
+            LinkedIn
           </a>
         </div>
       </div>
