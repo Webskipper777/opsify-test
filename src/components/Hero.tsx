@@ -44,7 +44,7 @@ const Hero = () => {
               />
               <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center px-6">
                 {/* Time Saved badge */}
-                <div className="absolute top-4 left-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2 animate-float animate-glow-pulse-accent">
+                <div className="absolute top-4 left-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2 animate-float">
                   <div className="w-6 h-6 bg-accent rounded-full flex items-center justify-center">
                     <svg className="w-3 h-3 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   </div>
@@ -80,7 +80,7 @@ const Hero = () => {
                 </div>
 
                 {/* Revenue badge */}
-                <div className="absolute bottom-4 right-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2 animate-float-delayed animate-glow-pulse">
+                <div className="absolute bottom-4 right-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2 animate-float-delayed">
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
                     <svg className="w-3 h-3 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
                   </div>
