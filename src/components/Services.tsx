@@ -1,43 +1,39 @@
-import { Handshake, Megaphone, Clapperboard, HeadsetIcon, Brain, Plug } from "lucide-react";
-
 const solutions = [
   {
-    icon: Handshake,
-    title: "Sales Workflows",
-    description: "Set up lead generation and qualification, streamline your pipeline, automate follow-ups, and ensure no lead is ever left behind.",
+    icon: "ri-shake-hands-line",
+    title: "Sales Automation",
+    description: "Streamline your pipeline, automate follow-ups, and ensure no lead is ever left behind.",
   },
   {
-    icon: Megaphone,
-    title: "Marketing Automation",
-    description: "Automate campaign launches, social posting, and performance tracking across multiple channels.",
+    icon: "ri-megaphone-line",
+    title: "Marketing Workflows",
+    description: "Connect your campaigns to CRM, automate nurturing, and track ROI effortlessly.",
   },
   {
-    icon: HeadsetIcon,
-    title: "Customer Success Ops",
-    description: "Automate ticketing, client onboarding, and support workflows to deliver 5-star experiences at scale.",
+    icon: "ri-movie-line",
+    title: "Production Operations",
+    description: "Content production and distribution, project management. Keep your creative factory running smooth.",
   },
   {
-    icon: Clapperboard,
-    title: "Production Workflows",
-    description: "Content production and distribution, project management. Keep teams focused on value creation.",
+    icon: "ri-customer-service-2-line",
+    title: "Service Operations",
+    description: "Automate ticketing, feedback loops, and client communication for 5-star service.",
   },
   {
-    icon: Brain,
-    title: "AI Agents & Chatbots",
-    description: "AI and intelligent automation workflows. Deploy smart assistants that work 24/7.",
+    icon: "ri-brain-line",
+    title: "AI & Automation",
+    description: "AI agents, chatbots, intelligent automation. Leverage the power of LLMs in your daily ops.",
   },
   {
-    icon: Plug,
+    icon: "ri-plug-line",
     title: "Integrations",
-    description: "Cross-service and custom API. Unify your disconnected tools into a reliable single source of truth.",
+    description: "Cross-service, custom API, etc. We make your disparate tools talk to each other perfectly.",
   },
 ];
 
 const Services = () => {
   return (
-    <section id="solutions" className="py-24 relative">
-      <div className="glow-purple top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20" />
-
+    <section id="solutions" className="py-28 relative bg-card">
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
@@ -48,14 +44,21 @@ const Services = () => {
         </div>
 
         {/* Solutions Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {solutions.map((solution, index) => (
-            <div key={index} className="card-glow p-8 group">
-              <div className="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center mb-6 group-hover:bg-accent/30 transition-colors">
-                <solution.icon className="w-7 h-7 text-accent" />
-              </div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">{solution.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{solution.description}</p>
+            <div
+              key={index}
+              className="group p-8 bg-background border border-white/10 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-accent"
+            >
+              <i
+                className={`${solution.icon} text-[32px] text-[#888] block mb-5 transition-colors duration-300 group-hover:text-accent`}
+              />
+              <h3 className="text-xl font-bold text-foreground mb-2.5 transition-colors duration-300 group-hover:text-accent">
+                {solution.title}
+              </h3>
+              <p className="text-[15px] text-[#888] leading-relaxed">
+                {solution.description}
+              </p>
             </div>
           ))}
         </div>
