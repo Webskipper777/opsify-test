@@ -1,53 +1,37 @@
 
 
-# Replace Hero Visual Block with Analytics Dashboard Mockup
+# Replace Expertise Section with SVG Logo Slider
 
 ## What Changes
 
-Replace the current workflow visualization (image with overlay cards) with a **dark analytics dashboard mockup** matching the screenshot. The dashboard shows:
-- A dark rounded container styled like a browser/app window
-- Inside: analytics-style content (charts header, bar chart area, metrics row, line chart area)
-- Overlaid: "New Lead" and "CRM Enrich" workflow cards (kept as-is)
-- Outside the frame: "Time Saved" (top-left) and "Revenue" (bottom-right) badges with 15px vertical float animation
+Replace the current emoji-based Expertise slider with a new one matching the screenshots: proper SVG logos with transparent backgrounds, smooth infinite scroll animation, and hover highlighting effect.
 
-## Visual Structure from Screenshot
+## Tools List (from screenshots)
 
-```text
-+-- Time Saved badge (floats outside, top-left) --+
+ChatGPT, HubSpot, n8n, Asana, Claude, Lovable, Notion, Gemini, Make, Cursor
 
-+=============================================+
-|  USERS: LAST 7 DAYS USING MEDIAN           |
-|  +-- Load Time vs Bounce Rate --+--+--------+|
-|  |  chart area with lines       |  | chart  ||
-|  +------------------------------+--+--------+|
-|                                              |
-|  [===== New Lead ========= Processing... ==] |  <-- overlaid card
-|                                              |
-|     [ CRM Enrich .............. Pending ]    |  <-- overlaid card
-|                                              |
-|  PAGE VIEWS | SESSIONS                       |
-|  0.7s  2.7M  40.6%  479K  17min             |
-|  +-- line chart area with colored lines ---+ |
-+=============================================+
+## Visual Design
 
-              +-- Revenue badge (floats outside, bottom-right) --+
-```
+- Dark purple background section (no border)
+- "Expertise" heading (bold, white) + subtitle (muted)
+- Horizontally scrolling row of icon+name pairs
+- Default: dimmed/muted appearance (low opacity)
+- Hover: item becomes bright white with slight scale-up (as shown in screenshot 3 with "Make" highlighted)
+- Left/right fade edges preserved
+- Animation pauses on hover over the slider area
 
 ## Technical Details
 
-### `src/components/Hero.tsx`
-- Remove the `<img>` tag (unsplash stock photo)
-- Replace the inner content of the card with a **styled dashboard mockup** built with divs:
-  - Header row: "USERS: LAST 7 DAYS USING MEDIAN" text
-  - Two-column chart area with placeholder bars/lines using colored divs
-  - Metrics row: "Page Load 0.7s | Page Views 2.7Mpvs | Bounce Rate 40.6% | Sessions 479K | Session Length 17min"
-  - Bottom chart area with colored line representations (purple, cyan, orange lines using border/gradients)
-- Keep the "New Lead" and "CRM Enrich" overlaid cards exactly as they are
-- Keep the "Time Saved" and "Revenue" floating badges with `animate-float` / `animate-float-delayed` at positions outside the frame
-- The outer container gets a subtle purple border glow and rounded corners matching the screenshot
+### `src/components/ExpertiseSlider.tsx` (full rewrite)
+- Replace all emoji icons with inline SVGs using simplified brand-recognizable paths
+- Each SVG: `fill="none"` on root, paths use `currentColor` or `stroke="currentColor"` for transparent backgrounds
+- Tools array: ChatGPT, HubSpot, n8n, Asana, Claude, Lovable, Notion, Gemini, Make, Cursor
+- Double the array for seamless infinite loop
+- Default item style: `opacity-40 text-muted-foreground`
+- Hover style: `opacity-100 text-white scale-110` -- matching screenshot 3
+- Remove `border-y` from section
+- Keep existing `animate-scroll-logos` CSS animation (no CSS changes needed)
 
-### Styling approach
-- All dashboard content is decorative (no real data) -- built with simple divs, backgrounds, and text
-- Color palette: dark purples (`#0d0a1a`, `#1a1035`), cyan (`#00d4ff`) for bar charts, purple/orange for line charts
-- The container has a slight perspective tilt effect matching the screenshot's 3D feel (optional CSS transform)
+### No changes to `src/index.css`
+- Existing `scroll-logos` keyframes and hover-pause behavior already work correctly
 
