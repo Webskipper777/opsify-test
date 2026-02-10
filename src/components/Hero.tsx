@@ -44,13 +44,13 @@ const Hero = () => {
               />
               <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center px-6">
                 {/* Time Saved badge */}
-                <div className="absolute top-4 left-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2 animate-float">
-                  <div className="w-6 h-6 bg-accent rounded-full flex items-center justify-center">
-                    <svg className="w-3 h-3 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <div className="absolute -top-5 -left-6 bg-[#1a1035] px-5 py-3 rounded-2xl border border-border/40 flex items-center gap-3 animate-float shadow-lg z-10">
+                  <div className="w-9 h-9 bg-accent rounded-full flex items-center justify-center shrink-0">
+                    <svg className="w-4 h-4 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-foreground">Time Saved</p>
-                    <p className="text-xs text-accent">+24 hrs/week</p>
+                    <p className="text-sm font-bold text-foreground leading-tight">Time Saved</p>
+                    <p className="text-sm text-accent font-medium">+24 hrs/week</p>
                   </div>
                 </div>
 
@@ -80,13 +80,13 @@ const Hero = () => {
                 </div>
 
                 {/* Revenue badge */}
-                <div className="absolute bottom-4 right-4 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-border/50 flex items-center gap-2 animate-float-delayed">
-                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
-                    <svg className="w-3 h-3 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                <div className="absolute -bottom-5 -right-6 bg-[#1a1035] px-5 py-3 rounded-2xl border border-border/40 flex items-center gap-3 animate-float-delayed shadow-lg z-10">
+                  <div className="w-9 h-9 bg-primary/20 rounded-full flex items-center justify-center shrink-0 border border-primary/30">
+                    <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-foreground">Revenue</p>
-                    <p className="text-xs text-primary">+32% Growth</p>
+                    <p className="text-sm font-bold text-foreground leading-tight">Revenue</p>
+                    <p className="text-sm text-primary font-medium">+32% Growth</p>
                   </div>
                 </div>
               </div>
