@@ -226,7 +226,7 @@ const ProjectsDelivered = () => {
   const allProjects = [...projects, ...projects];
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="reviews" className="py-24 relative overflow-hidden">
       {/* Header */}
       <div className="text-center mb-16">
         <h2 className="section-title mb-3">Projects We Delivered</h2>
