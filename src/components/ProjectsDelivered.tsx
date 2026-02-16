@@ -17,7 +17,7 @@ const projects = [
       "AI-powered UGC marketplace with built-in content generation tools. Streamlined the creator economy workflow significantly.",
     stack: "Lovable, n8n, Kit.ai (NanoBanana, Veo3)",
     testimonial: {
-      text: '"Traditional development was too slow and expensive for me to get a MVP, but Opsify team quickly transformed my concept into a market-ready app"',
+      text: '"Traditional development was too slow and expensive for me to get a MVP, but Opsify DGTL quickly transformed my concept into a market-ready app"',
       initials: "YL",
       name: "Yevhen L.",
       role: "Founder",
@@ -60,7 +60,7 @@ const projects = [
       "B2B lead generation and partner pre-qualification based on website analysis and Ideal Partner Profile matching.",
     stack: "Google Maps, APIfy, Claude, Google Sheets, HubSpot",
     testimonial: {
-      text: '"Even after a decade globally, we underutilized our CRM automation. The team created a focused strategy to strengthen our CEE partnership program"',
+      text: '"Even after a decade globally, we underutilized our CRM automation. Opsify DGTL created a focused strategy to strengthen our CEE partnership program"',
       initials: "TF",
       name: "Tony F.",
       role: "Head of Partnerships",

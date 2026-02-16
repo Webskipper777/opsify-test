@@ -76,7 +76,7 @@ const BookingDialog = ({ children }: BookingDialogProps) => {
     setTimeout(() => {
       toast({
         title: "Request submitted!",
-        description: "We'll be in touch within 24 hours to schedule your consultation.",
+        description: "You'll be contacted within 24 hours to schedule your consultation.",
       });
       setOpen(false);
       setFirstName("");
@@ -96,7 +96,7 @@ const BookingDialog = ({ children }: BookingDialogProps) => {
         <DialogHeader>
           <DialogTitle className="text-2xl text-foreground">Book a Free Consultation</DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Get a quick operational diagnostic for your agency.
+            Get a quick operational diagnostic for your business.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-5 mt-4">
@@ -185,7 +185,7 @@ const BookingDialog = ({ children }: BookingDialogProps) => {
             </Label>
             <Textarea
               id="notes"
-              placeholder="Tell us about your current challenges or what you'd like to achieve..."
+              placeholder="Describe your current challenges or what you'd like to achieve..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}

@@ -9,7 +9,7 @@ const steps = [
     number: "01",
     title: "Discovery Call",
     description:
-      'A "mini business audit" call where we dive into your business, challenges, goals, teams, processes and toolset to identify areas for optimization.',
+      'A "mini business audit" call — a deep dive into your business, challenges, goals, teams, processes and toolset to identify areas for optimization.',
     image: processDiscovery,
     imageAlt: "Discovery call meeting",
   },
@@ -17,7 +17,7 @@ const steps = [
     number: "02",
     title: "Design Session",
     description:
-      "We visualize your current process and design the future system together. Identified process gaps, clear scope and success metrics.",
+      "Your current process is visualized and the future system is designed together with you. Clear process gaps, defined scope, and success metrics.",
     image: processDesign,
     imageAlt: "Design planning session",
   },
@@ -25,7 +25,7 @@ const steps = [
     number: "03",
     title: "Implementation",
     description:
-      "We build the solution in stages, delivering working systems early and improving them with your feedback.",
+      "The solution is built in stages, delivering working systems early and improving them with your feedback.",
     image: processImplementation,
     imageAlt: "Implementation coding",
   },
@@ -41,7 +41,7 @@ const steps = [
     number: "05",
     title: "Go-Live & Support",
     description:
-      "We onboard your team, and stay available for fine-tunings and support after implementation completed.",
+      "Your team gets onboarded with dedicated support available for fine-tunings after implementation is completed.",
     image: processGolive,
     imageAlt: "Go live launch",
   },
@@ -53,7 +53,7 @@ const Process = () => {
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-14">
-          <h2 className="section-title mb-4">Our Approach</h2>
+          <h2 className="section-title mb-4">The Approach</h2>
           <p className="section-subtitle mx-auto">
             A proven methodology for predictable results
           </p>

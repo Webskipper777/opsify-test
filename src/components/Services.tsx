@@ -27,7 +27,7 @@ const solutions = [
   {
     icon: "ri-plug-line",
     title: "Integrations",
-    description: "Cross-service, custom API, etc. We make your disparate tools talk to each other perfectly.",
+    description: "Cross-service, custom API, etc. Making your disparate tools talk to each other perfectly.",
   },
 ];
 
@@ -37,7 +37,7 @@ const Services = () => {
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="section-title mb-4">How We Transform Your Business</h2>
+          <h2 className="section-title mb-4">How Your Business Gets Transformed</h2>
           <p className="section-subtitle mx-auto">
             Comprehensive automation solutions for every aspect of your agency.
           </p>

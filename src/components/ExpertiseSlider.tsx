@@ -19,7 +19,7 @@ const ExpertiseSlider = () => {
       <div className="section-container text-center mb-10">
         <h2 className="text-2xl font-bold text-foreground mb-2">Expertise</h2>
         <p className="text-muted-foreground text-base">
-          The most common tools we work with, but not limited to
+          The most common tools in the stack, but not limited to
         </p>
       </div>
 

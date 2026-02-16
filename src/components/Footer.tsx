@@ -20,7 +20,7 @@ const Footer = () => {
               Opsify<span className="text-primary"> DGTL</span>
             </a>
             <p className="text-muted-foreground max-w-sm mb-6">
-              We are simplifying your business operations through strategy and automation.
+              Simplifying your business operations through strategy and automation.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" size="sm" asChild>

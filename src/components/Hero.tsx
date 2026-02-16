@@ -19,7 +19,7 @@ const Hero = () => {
               <span className="text-gradient">reliable workflow</span>
             </h1>
             <p className="section-subtitle mb-10">
-              We are simplifying your daily business operations with automations and AI — freeing you and your team from repetitive work and operational overload.
+              Simplifying your daily business operations with automations and AI — freeing you and your team from repetitive work and operational overload.
             </p>
             <div className="flex flex-wrap gap-4">
               <BookingDialog>
