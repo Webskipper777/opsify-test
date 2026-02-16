@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import Results from "@/components/Results";
 import Process from "@/components/Process";
 import ServicesDetail from "@/components/ServicesDetail";
+import ProjectsDelivered from "@/components/ProjectsDelivered";
 import Testimonials from "@/components/Testimonials";
 import CTABlock from "@/components/CTABlock";
 import LeadGenForm from "@/components/LeadGenForm";
@@ -22,6 +23,7 @@ const Index = () => {
         <Services />
         <Process />
         <ServicesDetail />
+        <ProjectsDelivered />
         <Testimonials />
         <CTABlock />
         <LeadGenForm />

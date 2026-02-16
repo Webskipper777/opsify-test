@@ -72,20 +72,6 @@ const ServicesDetail = () => {
           ))}
         </div>
 
-        {/* Tech Stack */}
-        <div className="text-center">
-          <p className="text-sm text-muted-foreground mb-4">Core Tech Stack</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {techStack.map((tech, index) => (
-              <span 
-                key={index}
-                className="px-4 py-2 rounded-full border border-primary/20 text-muted-foreground text-sm hover:border-primary/40 transition-colors"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
