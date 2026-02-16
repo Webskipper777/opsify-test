@@ -5,9 +5,9 @@ import BookingDialog from "./BookingDialog";
 
 const navLinks = [
   { href: "#solutions", label: "Solutions" },
-  { href: "#process", label: "Process" },
   { href: "#technologies", label: "Technologies" },
-  { href: "#reviews", label: "Reviews" },
+  { href: "#process", label: "Process" },
+  { href: "#reviews", label: "Projects" },
 ];
 
 const Navbar = () => {

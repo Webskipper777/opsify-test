@@ -5,9 +5,8 @@ const footerLinks = [
   { href: "#", label: "Home" },
   { href: "#solutions", label: "Solutions" },
   { href: "#technologies", label: "Technologies" },
-  { href: "#value", label: "Why Us" },
   { href: "#process", label: "Process" },
-  { href: "#reviews", label: "Reviews" },
+  { href: "#reviews", label: "Projects" },
 ];
 
 const Footer = () => {
