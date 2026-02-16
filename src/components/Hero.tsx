@@ -29,7 +29,7 @@ const Hero = () => {
                 </Button>
               </BookingDialog>
               <Button variant="outline" size="lg" asChild>
-                <a href="#solutions">View Cases</a>
+                <a href="#reviews">View Cases</a>
               </Button>
             </div>
           </div>
