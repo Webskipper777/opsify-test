@@ -8,23 +8,23 @@ import {
 const faqs = [
   {
     question: "How long does it take to implement an automation?",
-    answer: "Most automation projects take between 2–6 weeks depending on complexity. We deliver working systems in stages, so you start seeing value early — often within the first week.",
+    answer: "Most automation projects take between 2–6 weeks depending on complexity. Working systems are delivered in stages, so you start seeing value early — often within the first week.",
   },
   {
     question: "Do I need technical knowledge to work with you?",
-    answer: "Not at all. We handle all the technical work and provide tailored onboarding with live or recorded training so your team can confidently use every system we build.",
+    answer: "Not at all. All technical work is handled for you, with tailored onboarding and live or recorded training so your team can confidently use every system built.",
   },
   {
     question: "What tools and platforms do you work with?",
-    answer: "We work with a wide range of tools including n8n, HubSpot, Asana, Make, Zapier, Salesforce, Notion, OpenAI, Claude, and many more. We adapt to your existing tech stack or recommend the best fit.",
+    answer: "Opsify DGTL works with a wide range of tools including n8n, HubSpot, Asana, Make, Zapier, Salesforce, Notion, OpenAI, Claude, and many more — adapting to your existing tech stack or recommending the best fit.",
   },
   {
     question: "How do you measure the success of a project?",
-    answer: "Before implementation, we define clear success metrics together — time saved, leads generated, revenue impact, error reduction, etc. Every system is tracked against these KPIs.",
+    answer: "Before implementation, clear success metrics are defined together — time saved, leads generated, revenue impact, error reduction, etc. Every system is tracked against these KPIs.",
   },
   {
     question: "What happens after go-live? Do you offer ongoing support?",
-    answer: "Yes. After go-live we stay available for fine-tuning, troubleshooting, and support. We also offer ongoing retainer packages for teams that want continuous optimization.",
+    answer: "Yes. After go-live, ongoing support is available for fine-tuning and troubleshooting. Retainer packages are also offered for teams that want continuous optimization.",
   },
 ];
 

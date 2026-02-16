@@ -42,9 +42,9 @@ const ServicesDetail = () => {
       <div className="section-container">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="section-title mb-4">What We Help Agencies Automate</h2>
+          <h2 className="section-title mb-4">What Gets Automated for Agencies</h2>
           <p className="section-subtitle mx-auto">
-            Deep dive into our core capabilities.
+            Deep dive into the core capabilities.
           </p>
         </div>
 

@@ -3,21 +3,21 @@ const valueProps = [
     icon: "ri-lightbulb-flash-line",
     title: "Strategy",
     description:
-      "We start with deep understanding why the bottleneck exists in your business and only then move on to the design and implementation phases.",
+      "Every project starts with deep understanding of why the bottleneck exists in your business — only then moving on to the design and implementation phases.",
     iconVariant: "purple" as const,
   },
   {
     icon: "ri-bar-chart-box-line",
     title: "Measurable Results",
     description:
-      "Every system we build is tracked against clear metrics — time saved, leads generated, revenue impact. We define the success together with you.",
+      "Every system built is tracked against clear metrics — time saved, leads generated, revenue impact. Success is defined together with you.",
     iconVariant: "orange" as const,
   },
   {
     icon: "ri-group-line",
     title: "Tailored Onboarding",
     description:
-      "We offer live/recorded training to support change management and drive workflow, process, and technology adoption across your team.",
+      "Live and recorded training to support change management and drive workflow, process, and technology adoption across your team.",
     iconVariant: "purple" as const,
   },
 ];
@@ -28,9 +28,9 @@ const Results = () => {
       <div className="section-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="section-title mb-4">Why Clients Choose Us</h2>
+          <h2 className="section-title mb-4">Why Clients Choose Opsify DGTL</h2>
           <p className="section-subtitle mx-auto">
-            Three pillars that we have in each project we deliver
+            Three pillars present in every project delivered
           </p>
         </div>
 

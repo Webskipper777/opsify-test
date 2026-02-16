@@ -56,7 +56,7 @@ const LeadGenForm = () => {
     }
     setIsSubmitting(true);
     setTimeout(() => {
-      toast({ title: "Request submitted!", description: "We'll be in touch within 24 hours to schedule your consultation." });
+      toast({ title: "Request submitted!", description: "You'll be contacted within 24 hours to schedule your consultation." });
       setFirstName(""); setLastName(""); setEmail(""); setPhone(undefined); setSelectedServices([]); setNotes("");
       setIsSubmitting(false);
     }, 1000);
@@ -109,7 +109,7 @@ const LeadGenForm = () => {
 
             <div className="space-y-2">
               <Label htmlFor="notes" className="text-foreground">Notes</Label>
-              <Textarea id="notes" placeholder="Tell us about your current challenges..." value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="bg-background border-border resize-none" />
+              <Textarea id="notes" placeholder="Describe your current challenges..." value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="bg-background border-border resize-none" />
             </div>
 
             <Button type="submit" className="w-full" disabled={isSubmitting}>
