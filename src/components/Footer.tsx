@@ -1,10 +1,12 @@
-import { Linkedin } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
+import { Button } from "./ui/button";
 
 const footerLinks = [
   { href: "#", label: "Home" },
   { href: "#solutions", label: "Solutions" },
-  { href: "#process", label: "Process" },
   { href: "#technologies", label: "Technologies" },
+  { href: "#value", label: "Why Us" },
+  { href: "#process", label: "Process" },
   { href: "#reviews", label: "Reviews" },
 ];
 
@@ -19,9 +21,26 @@ const Footer = () => {
               Opsify<span className="text-primary"> DGTL</span>
             </a>
             <p className="text-muted-foreground max-w-sm mb-6">
-              We help agencies and businesses optimize operations through automated workflows — 
-              delivering measurable results that matter.
+              We are simplifying your business operations through strategy and automation.
             </p>
+            <div className="flex flex-wrap gap-3">
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href="https://www.linkedin.com/in/denys-fakhriian/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin className="w-4 h-4" />
+                  LinkedIn
+                </a>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="mailto:mike@opsify.biz">
+                  <Mail className="w-4 h-4" />
+                  mike@opsify.biz
+                </a>
+              </Button>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -44,15 +63,6 @@ const Footer = () => {
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} Opsify DGTL. All rights reserved.
           </p>
-          <a
-            href="https://www.linkedin.com/in/denys-fakhriian/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <Linkedin className="w-5 h-5 text-primary" />
-            LinkedIn
-          </a>
         </div>
       </div>
     </footer>
