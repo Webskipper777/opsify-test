@@ -94,7 +94,7 @@ const ProjectCard = ({ project }: { project: (typeof projects)[0] }) => (
   <div
     className="flex-shrink-0 flex flex-col rounded-3xl border border-white/10 p-10"
     style={{
-      width: 750,
+      width: 375,
       backgroundColor: "hsl(262 60% 12%)",
     }}
   >
@@ -107,19 +107,19 @@ const ProjectCard = ({ project }: { project: (typeof projects)[0] }) => (
     </div>
 
     {/* Metrics */}
-    <div className="flex gap-10 mb-7 bg-white/[0.03] rounded-xl p-5">
+    <div className="flex gap-6 mb-5 bg-white/[0.03] rounded-xl p-4">
       {project.metrics.map((m, i) => (
-        <div key={i} className="flex flex-col gap-1.5">
-          <span className="text-sm text-muted-foreground uppercase tracking-wide">
+        <div key={i} className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground uppercase tracking-wide">
             {m.label}
           </span>
-          <span className="text-xl font-bold text-accent">{m.value}</span>
+          <span className="text-base font-bold text-accent">{m.value}</span>
         </div>
       ))}
     </div>
 
     {/* Images */}
-    <div className="flex gap-3 mb-7 h-[220px]">
+    <div className="flex gap-2 mb-5 h-[130px]">
       {project.images.map((src, i) => (
         <div
           key={i}
@@ -137,14 +137,14 @@ const ProjectCard = ({ project }: { project: (typeof projects)[0] }) => (
     </div>
 
     {/* Description */}
-    <p className="text-lg leading-relaxed text-foreground/90 mb-6 min-h-[60px]">
+    <p className="text-sm leading-relaxed text-foreground/90 mb-4 min-h-[40px]">
       {project.description}
     </p>
 
     {/* Stack */}
-    <div className="flex flex-wrap gap-2.5 items-baseline mb-7">
-      <span className="text-sm text-muted-foreground font-bold">Stack:</span>
-      <span className="text-[15px] text-foreground/80 leading-relaxed">
+    <div className="flex flex-wrap gap-2 items-baseline mb-5">
+      <span className="text-xs text-muted-foreground font-bold">Stack:</span>
+      <span className="text-[13px] text-foreground/80 leading-relaxed">
         {project.stack}
       </span>
     </div>
@@ -154,7 +154,7 @@ const ProjectCard = ({ project }: { project: (typeof projects)[0] }) => (
       <i
         className="ri-double-quotes-l text-2xl text-accent mb-3 block"
       />
-      <p className="italic text-base leading-relaxed text-foreground mb-5 font-medium">
+      <p className="italic text-sm leading-relaxed text-foreground mb-4 font-medium">
         {project.testimonial.text}
       </p>
       <div className="flex items-center gap-3">
