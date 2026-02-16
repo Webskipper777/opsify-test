@@ -62,6 +62,11 @@ const Footer = () => {
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} Opsify DGTL. All rights reserved.
           </p>
+          <div className="flex gap-4 text-sm">
+            <a href="/impressum" className="text-muted-foreground hover:text-primary transition-colors">Impressum</a>
+            <a href="/data-privacy" className="text-muted-foreground hover:text-primary transition-colors">Data Privacy</a>
+            <a href="/datenschutz" className="text-muted-foreground hover:text-primary transition-colors">Datenschutz</a>
+          </div>
         </div>
       </div>
     </footer>
