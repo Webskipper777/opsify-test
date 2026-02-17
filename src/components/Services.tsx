@@ -33,10 +33,10 @@ const solutions = [
 
 const Services = () => {
   return (
-    <section id="solutions" className="py-28 relative bg-card">
+    <section id="solutions" className="py-16 relative bg-card">
       <div className="section-container relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="section-title mb-4">How Your Business Gets Transformed</h2>
           <p className="section-subtitle mx-auto">
             Comprehensive automation solutions for every aspect of your agency.

@@ -24,10 +24,10 @@ const valueProps = [
 
 const Results = () => {
   return (
-    <section id="results" className="py-24 relative">
+    <section id="results" className="py-16 relative">
       <div className="section-container relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="section-title mb-4">Why Clients Choose Opsify DGTL</h2>
           <p className="section-subtitle mx-auto">
             Three pillars present in every project delivered

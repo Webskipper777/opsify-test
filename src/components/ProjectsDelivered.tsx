@@ -226,11 +226,11 @@ const ProjectsDelivered = () => {
   const allProjects = [...projects, ...projects];
 
   return (
-    <section id="reviews" className="py-24 relative overflow-hidden">
+    <section id="reviews" className="py-16 relative overflow-hidden">
       {/* Header */}
-      <div className="text-center mb-16">
-        <h2 className="section-title mb-3">Projects We Delivered</h2>
-        <p className="section-subtitle">Real results from real clients</p>
+      <div className="text-center mb-10">
+        <h2 className="section-title mb-3">Clients & Projects</h2>
+        <p className="section-subtitle mx-auto">Showcasing real impact across industries</p>
       </div>
 
       {/* Carousel */}

@@ -38,10 +38,10 @@ const techStack = ["n8n", "HubSpot", "Asana", "Lovable", "OpenAI", "Gemini"];
 
 const ServicesDetail = () => {
   return (
-    <section id="technologies" className="py-24 relative bg-background/50">
+    <section id="technologies" className="py-16 relative bg-background/50">
       <div className="section-container">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="section-title mb-4">What Gets Automated for Agencies</h2>
           <p className="section-subtitle mx-auto">
             Deep dive into the core capabilities.
@@ -49,7 +49,7 @@ const ServicesDetail = () => {
         </div>
 
         {/* Service Detail Cards */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-3 gap-8 mb-10">
           {serviceDetails.map((service, index) => (
             <div 
               key={index} 

@@ -63,9 +63,9 @@ const LeadGenForm = () => {
   };
 
   return (
-    <section id="booking" className="py-24 relative">
+    <section id="booking" className="py-16 relative">
       <div className="section-container max-w-2xl">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <h2 className="section-title mb-4">Book a Free Consultation</h2>
           <p className="section-subtitle mx-auto">
             Book a free consultation and get a quick operational diagnostic for your agency.

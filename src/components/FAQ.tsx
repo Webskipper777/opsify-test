@@ -30,9 +30,9 @@ const faqs = [
 
 const FAQ = () => {
   return (
-    <section className="py-24 relative bg-background/50">
+    <section className="py-16 relative bg-background/50">
       <div className="section-container max-w-3xl">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="section-title mb-4">Frequently Asked Questions</h2>
           <p className="section-subtitle mx-auto">
             Everything you need to know before getting started.

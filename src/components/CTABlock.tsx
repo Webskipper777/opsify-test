@@ -10,7 +10,7 @@ const CTABlock = () => {
   ];
 
   return (
-    <section className="py-24" style={{ background: "radial-gradient(circle at center, hsl(265 55% 16%) 0%, hsl(var(--background)) 100%)" }}>
+    <section className="py-16" style={{ background: "radial-gradient(circle at center, hsl(265 55% 16%) 0%, hsl(var(--background)) 100%)" }}>
       <div className="section-container">
         <div
           className="relative rounded-[30px] overflow-hidden border border-white/10 text-center"
