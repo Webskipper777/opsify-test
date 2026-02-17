@@ -96,7 +96,7 @@ const Process = () => {
                   <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full border-4 border-accent bg-background" />
 
                   {/* Step visual with image */}
-                  <div className="w-full md:w-[45%] h-44 md:h-48 rounded-2xl overflow-hidden border border-primary/20 shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
+                  <div className="hidden md:block md:w-[45%] md:h-48 rounded-2xl overflow-hidden border border-primary/20 shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
                     <img
                       src={step.image}
                       alt={step.imageAlt}
