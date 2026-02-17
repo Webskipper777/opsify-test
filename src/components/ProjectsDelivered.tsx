@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 const projects = [
   {
@@ -179,47 +179,81 @@ const ProjectCard = ({ project }: { project: (typeof projects)[0] }) => (
 
 const ProjectsDelivered = () => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef(0);
+  const animIdRef = useRef<number>(0);
+  const singleSetWidthRef = useRef(0);
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollStartPos = useRef(0);
+  const dragDistance = useRef(0);
+  const [dragging, setDragging] = useState(false);
+
+  const wrapPos = useCallback((p: number) => {
+    const w = singleSetWidthRef.current;
+    if (w === 0) return p;
+    while (p > 0) p -= w;
+    while (Math.abs(p) >= w) p += w;
+    return p;
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    // Calculate single set width for seamless loop
     const cards = track.children;
     const half = cards.length / 2;
     let singleSetWidth = 0;
     for (let i = 0; i < half; i++) {
-      singleSetWidth += (cards[i] as HTMLElement).offsetWidth + 24; // gap
+      singleSetWidth += (cards[i] as HTMLElement).offsetWidth + 24;
     }
+    singleSetWidthRef.current = singleSetWidth;
 
-    let pos = 0;
-    let animId: number;
-    const speed = 0.5; // px per frame
+    const speed = 0.5;
 
     const animate = () => {
-      pos -= speed;
-      if (Math.abs(pos) >= singleSetWidth) {
-        pos += singleSetWidth;
+      if (!isDragging.current) {
+        posRef.current -= speed;
+        posRef.current = wrapPos(posRef.current);
+        track.style.transform = `translateX(${posRef.current}px)`;
       }
-      track.style.transform = `translateX(${pos}px)`;
-      animId = requestAnimationFrame(animate);
+      animIdRef.current = requestAnimationFrame(animate);
     };
 
-    animId = requestAnimationFrame(animate);
-
-    // Pause on hover
-    const pause = () => cancelAnimationFrame(animId);
-    const resume = () => {
-      animId = requestAnimationFrame(animate);
-    };
-    track.addEventListener("mouseenter", pause);
-    track.addEventListener("mouseleave", resume);
+    animIdRef.current = requestAnimationFrame(animate);
 
     return () => {
-      cancelAnimationFrame(animId);
-      track.removeEventListener("mouseenter", pause);
-      track.removeEventListener("mouseleave", resume);
+      cancelAnimationFrame(animIdRef.current);
     };
+  }, [wrapPos]);
+
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    isDragging.current = true;
+    startX.current = e.clientX;
+    scrollStartPos.current = posRef.current;
+    dragDistance.current = 0;
+    setDragging(true);
+  }, []);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!isDragging.current) return;
+    const delta = e.clientX - startX.current;
+    dragDistance.current = Math.abs(delta);
+    posRef.current = wrapPos(scrollStartPos.current + delta);
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translateX(${posRef.current}px)`;
+    }
+  }, [wrapPos]);
+
+  const handleMouseUp = useCallback(() => {
+    isDragging.current = false;
+    setDragging(false);
+  }, []);
+
+  const handleClickCapture = useCallback((e: React.MouseEvent) => {
+    if (dragDistance.current > 5) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   }, []);
 
   // Duplicate cards for seamless loop
@@ -238,7 +272,16 @@ const ProjectsDelivered = () => {
         <div
           ref={trackRef}
           className="flex gap-6 pl-6"
-          style={{ width: "max-content" }}
+          style={{
+            width: "max-content",
+            cursor: dragging ? "grabbing" : "grab",
+            userSelect: "none",
+          }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+          onClickCapture={handleClickCapture}
         >
           {allProjects.map((project, i) => (
             <ProjectCard key={i} project={project} />
