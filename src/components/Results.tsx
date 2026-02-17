@@ -39,7 +39,7 @@ const Results = () => {
           {valueProps.map((prop, index) => (
             <div
               key={index}
-              className="bg-card rounded-[20px] border border-white/5 p-10 transition-all duration-300 hover:border-primary hover:-translate-y-1.5 hover:shadow-[0_10px_30px_rgba(128,67,255,0.1)]"
+              className="bg-card rounded-[20px] border border-white/5 p-6 md:p-10 transition-all duration-300 hover:border-primary hover:-translate-y-1.5 hover:shadow-[0_10px_30px_rgba(128,67,255,0.1)]"
             >
               <div
                 className={`w-[60px] h-[60px] rounded-xl flex items-center justify-center mb-6 text-[28px] ${

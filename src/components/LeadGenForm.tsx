@@ -72,7 +72,7 @@ const LeadGenForm = () => {
           </p>
         </div>
 
-        <div className="card-glow p-8 md:p-10">
+        <div className="card-glow p-5 md:p-10">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -97,7 +97,7 @@ const LeadGenForm = () => {
 
             <div className="space-y-3">
               <Label className="text-foreground">Services Interested In</Label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {serviceOptions.map((service) => (
                   <div key={service.id} className="flex items-center space-x-2">
                     <Checkbox id={`form-${service.id}`} checked={selectedServices.includes(service.id)} onCheckedChange={() => handleServiceToggle(service.id)} />
