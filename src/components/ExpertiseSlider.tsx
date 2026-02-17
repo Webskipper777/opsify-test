@@ -132,7 +132,7 @@ const ExpertiseSlider = () => {
           {doubledTools.map((tool, index) => (
             <div
               key={index}
-              className="flex items-center gap-3 text-[#666] text-2xl font-bold whitespace-nowrap transition-all duration-300 hover:text-white hover:[filter:drop-shadow(0_0_8px_rgba(255,255,255,0.3))] cursor-default"
+              className="flex items-center gap-3 text-muted-foreground/50 text-2xl font-bold whitespace-nowrap transition-all duration-300 hover:text-foreground hover:[filter:drop-shadow(0_0_8px_hsl(var(--foreground)/0.3))] cursor-default"
             >
               <i className={`${tool.icon} text-[32px]`} />
               <span>{tool.name}</span>
