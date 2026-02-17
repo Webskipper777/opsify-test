@@ -65,6 +65,26 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(262 40% 25%) hsl(260 60% 8%);
+  }
+
+  /* Webkit scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(260 60% 8%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(262 40% 25%);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(262 50% 35%);
   }
 
   body {
