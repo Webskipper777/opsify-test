@@ -15,10 +15,10 @@ const ExpertiseSlider = () => {
   const doubledTools = [...tools, ...tools];
 
   return (
-    <section className="py-[60px] relative overflow-hidden bg-secondary border-y border-white/5">
-      <div className="section-container text-center mb-10">
-        <h2 className="text-2xl font-bold text-foreground mb-2">Expertise</h2>
-        <p className="text-muted-foreground text-base">
+    <section className="py-12 relative overflow-hidden bg-secondary border-y border-white/5">
+      <div className="section-container text-center mb-8">
+        <h2 className="section-title mb-2">Expertise</h2>
+        <p className="section-subtitle mx-auto">
           The most common tools in the stack, but not limited to
         </p>
       </div>

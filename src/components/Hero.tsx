@@ -4,7 +4,7 @@ import BookingDialog from "./BookingDialog";
 
 const Hero = () => {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden">
+    <section className="relative py-16 md:py-24 overflow-hidden">
       {/* Background glow */}
       <div className="glow-purple -top-40 -right-40 opacity-50" />
       <div className="glow-purple -bottom-40 -left-40 opacity-30" />

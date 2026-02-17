@@ -1,4 +1,4 @@
-import { Linkedin, Mail } from "lucide-react";
+import { Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
 
 const footerLinks = [
@@ -31,12 +31,6 @@ const Footer = () => {
                 >
                   <Linkedin className="w-4 h-4" />
                   LinkedIn
-                </a>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <a href="mailto:mike@opsify.biz">
-                  <Mail className="w-4 h-4" />
-                  mike@opsify.biz
                 </a>
               </Button>
             </div>
