@@ -92,15 +92,15 @@ const projects = [
 
 const ProjectCard = ({ project }: { project: (typeof projects)[0] }) => (
   <div
-    className="flex-shrink-0 flex flex-col rounded-3xl border border-white/10 p-10"
+    className="flex-shrink-0 flex flex-col rounded-3xl border border-white/10 p-6 md:p-10"
     style={{
-      width: 375,
+      width: 320,
       backgroundColor: "hsl(262 60% 12%)",
     }}
   >
     {/* Header */}
     <div className="mb-7">
-      <h3 className="text-[32px] font-bold text-foreground leading-tight mb-1">
+      <h3 className="text-2xl md:text-[32px] font-bold text-foreground leading-tight mb-1">
         {project.title}
       </h3>
       <p className="text-lg text-muted-foreground">{project.subtitle}</p>

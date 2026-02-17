@@ -71,7 +71,7 @@ const Process = () => {
             }}
           />
 
-          <div className="space-y-16 md:space-y-20">
+          <div className="space-y-10 md:space-y-20">
             {steps.map((step, index) => {
               const isEven = index % 2 === 0;
 

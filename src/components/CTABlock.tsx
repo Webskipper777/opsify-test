@@ -13,10 +13,9 @@ const CTABlock = () => {
     <section className="py-16" style={{ background: "radial-gradient(circle at center, hsl(265 55% 16%) 0%, hsl(var(--background)) 100%)" }}>
       <div className="section-container">
         <div
-          className="relative rounded-[30px] overflow-hidden border border-white/10 text-center"
+          className="relative rounded-[30px] overflow-hidden border border-white/10 text-center px-6 py-12 md:px-20 md:py-20"
           style={{
             background: "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(262 80% 42%) 100%)",
-            padding: "80px",
           }}
         >
           {/* Orange glow accent top-right */}
@@ -29,7 +28,7 @@ const CTABlock = () => {
           />
 
           <div className="relative z-10">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
               Ready to Transform Your Operations?
             </h2>
             <p className="text-white/90 text-lg md:text-xl mb-10 max-w-2xl mx-auto">

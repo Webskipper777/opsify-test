@@ -18,7 +18,7 @@ const Hero = () => {
               <span className="text-accent">chaos</span> into{" "}
               <span className="text-gradient">reliable workflow</span>
             </h1>
-            <p className="section-subtitle mb-10">
+            <p className="section-subtitle mb-6 md:mb-10">
               Simplifying your daily business operations with automations and AI — freeing you and your team from repetitive work and operational overload.
             </p>
             <div className="flex flex-wrap gap-4">

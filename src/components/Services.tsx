@@ -48,7 +48,7 @@ const Services = () => {
           {solutions.map((solution, index) => (
             <div
               key={index}
-              className="group p-8 bg-background border border-white/10 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-accent"
+              className="group p-5 md:p-8 bg-background border border-white/10 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-accent"
             >
               <i
                 className={`${solution.icon} text-[32px] text-[#888] block mb-5 transition-colors duration-300 group-hover:text-accent`}

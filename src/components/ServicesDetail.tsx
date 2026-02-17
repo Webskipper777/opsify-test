@@ -53,7 +53,7 @@ const ServicesDetail = () => {
           {serviceDetails.map((service, index) => (
             <div 
               key={index} 
-              className={`card-glow p-8 border-t-4 ${
+              className={`card-glow p-5 md:p-8 border-t-4 ${
                 service.accent === "accent" ? "border-t-accent" : "border-t-primary"
               }`}
             >

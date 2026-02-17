@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer className="py-16 border-t border-border/50">
       <div className="section-container">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
+        <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-8 md:mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
             <a href="#" className="text-2xl font-bold text-foreground mb-4 inline-block">
