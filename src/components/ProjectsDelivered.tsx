@@ -249,6 +249,24 @@ const ProjectsDelivered = () => {
     setDragging(false);
   }, []);
 
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    isDragging.current = true;
+    startX.current = e.touches[0].clientX;
+    scrollStartPos.current = posRef.current;
+    dragDistance.current = 0;
+    setDragging(true);
+  }, []);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    if (!isDragging.current) return;
+    const delta = e.touches[0].clientX - startX.current;
+    dragDistance.current = Math.abs(delta);
+    posRef.current = wrapPos(scrollStartPos.current + delta);
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translateX(${posRef.current}px)`;
+    }
+  }, [wrapPos]);
+
   const handleClickCapture = useCallback((e: React.MouseEvent) => {
     if (dragDistance.current > 5) {
       e.preventDefault();
@@ -282,6 +300,9 @@ const ProjectsDelivered = () => {
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
           onClickCapture={handleClickCapture}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleMouseUp}
         >
           {allProjects.map((project, i) => (
             <ProjectCard key={i} project={project} />
