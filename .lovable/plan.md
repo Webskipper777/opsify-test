@@ -1,15 +1,33 @@
 
 
-# Hide Images in "The Approach" Section on Mobile
+# Drag-to-Scroll in Clients & Projects Carousel
 
 ## What Changes
-Hide the process step images on mobile viewports while keeping them visible on desktop (md and above).
+Add mouse drag functionality to the carousel so users can click and drag left/right to manually scroll through project cards, accelerating the browsing experience.
+
+## How It Works
+- Click and hold on the carousel area to "grab" it
+- Drag left or right to scroll through cards
+- On release, the auto-scroll animation resumes from the new position
+- The cursor changes to `grab` / `grabbing` to indicate interactivity
 
 ## Technical Detail
-In `src/components/Process.tsx`, add `hidden md:block` to the image container div (line 99) so images are only rendered on screens >= 768px. This is a single-line class change.
 
-### File: `src/components/Process.tsx`
-- Line 99: Change `className="w-full md:w-[45%] h-44 md:h-48 ..."` to `className="hidden md:block md:w-[45%] md:h-48 ..."` on the image wrapper div
-- This hides the entire image block on mobile, leaving only the text cards visible
-- On desktop, the timeline layout with alternating text/image remains unchanged
+### File: `src/components/ProjectsDelivered.tsx`
+
+Add drag state tracking using `useRef` for:
+- `isDragging` - whether the user is currently dragging
+- `startX` - the mouse X position when drag began
+- `scrollStartPos` - the carousel position (`pos`) when drag began
+
+Add mouse event handlers on the track container:
+- `onMouseDown` - record start position, set dragging = true, pause animation
+- `onMouseMove` - if dragging, calculate delta and update `pos` accordingly (with loop wrapping)
+- `onMouseUp` / `onMouseLeave` - stop dragging, resume auto-scroll from current position
+
+Update the existing `pos` variable to be stored in a `useRef` so it can be shared between the animation loop and drag handlers.
+
+Add `cursor: grab` / `cursor: grabbing` styles, and `user-select: none` during drag to prevent text selection.
+
+Prevent click events on links/buttons inside cards when a drag occurred (by tracking drag distance).
 
