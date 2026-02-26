@@ -32,7 +32,7 @@ const FallbackContent = () => (
 );
 
 const Index = () => {
-  const { data: page } = usePageContent("home");
+  const { data: page } = usePageContent("/");
 
   return (
     <div className="min-h-screen bg-background">
