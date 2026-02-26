@@ -83,7 +83,9 @@ const BookingDialog = ({ children }: BookingDialogProps) => {
           {hasFields ? fields.map((field) => {
             const key = field.label;
             const val = formValues[key] ?? "";
-            const options = (field.options && Array.isArray(field.options)) ? field.options as string[] : [];
+            const options = (field.options && Array.isArray(field.options)) ? field.options as any[] : [];
+            const getOptValue = (opt: any) => typeof opt === "object" ? (opt.id ?? opt.label) : String(opt);
+            const getOptLabel = (opt: any) => typeof opt === "object" ? opt.label : String(opt);
 
             switch (field.field_type) {
               case "text":
@@ -97,9 +99,9 @@ const BookingDialog = ({ children }: BookingDialogProps) => {
               case "checkbox":
                 return (<div key={field.id} className="flex items-center space-x-2"><Checkbox checked={!!val} onCheckedChange={v => setValue(key, v)} /><Label className="text-sm font-normal text-muted-foreground cursor-pointer">{field.label}</Label></div>);
               case "multi_select":
-                return (<div key={field.id} className="space-y-3"><Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label><div className="grid grid-cols-2 gap-3">{options.map((opt: string) => (<div key={opt} className="flex items-center space-x-2"><Checkbox checked={((formValues[key] as string[]) || []).includes(opt)} onCheckedChange={() => toggleMultiSelect(key, opt)} /><Label className="text-sm font-normal text-muted-foreground cursor-pointer">{opt}</Label></div>))}</div></div>);
+                return (<div key={field.id} className="space-y-3"><Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label><div className="grid grid-cols-2 gap-3">{options.map((opt: any) => (<div key={getOptValue(opt)} className="flex items-center space-x-2"><Checkbox checked={((formValues[key] as string[]) || []).includes(getOptValue(opt))} onCheckedChange={() => toggleMultiSelect(key, getOptValue(opt))} /><Label className="text-sm font-normal text-muted-foreground cursor-pointer">{getOptLabel(opt)}</Label></div>))}</div></div>);
               case "single_select":
-                return (<div key={field.id} className="space-y-3"><Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label><div className="grid grid-cols-2 gap-3">{options.map((opt: string) => (<div key={opt} className="flex items-center space-x-2"><Checkbox checked={val === opt} onCheckedChange={() => setValue(key, val === opt ? "" : opt)} /><Label className="text-sm font-normal text-muted-foreground cursor-pointer">{opt}</Label></div>))}</div></div>);
+                return (<div key={field.id} className="space-y-3"><Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label><div className="grid grid-cols-2 gap-3">{options.map((opt: any) => (<div key={getOptValue(opt)} className="flex items-center space-x-2"><Checkbox checked={val === getOptValue(opt)} onCheckedChange={() => setValue(key, val === getOptValue(opt) ? "" : getOptValue(opt))} /><Label className="text-sm font-normal text-muted-foreground cursor-pointer">{getOptLabel(opt)}</Label></div>))}</div></div>);
               default: return null;
             }
           }) : (
