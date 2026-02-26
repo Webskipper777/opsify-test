@@ -11,15 +11,13 @@ import Datenschutz from "./pages/Datenschutz";
 import AdminLogin from "./pages/AdminLogin";
 import ResetPassword from "./pages/ResetPassword";
 import ProtectedRoute from "./components/ProtectedRoute";
-
-const AdminDashboardPlaceholder = () => (
-  <div className="min-h-screen bg-background flex items-center justify-center">
-    <div className="text-center space-y-4">
-      <h1 className="text-3xl font-bold text-foreground">Admin Dashboard</h1>
-      <p className="text-muted-foreground">Coming in Phase 3</p>
-    </div>
-  </div>
-);
+import AdminLayout from "./components/admin/AdminLayout";
+import Dashboard from "./pages/admin/Dashboard";
+import SettingsPage from "./pages/admin/SettingsPage";
+import HeaderEditor from "./pages/admin/HeaderEditor";
+import FooterEditor from "./pages/admin/FooterEditor";
+import PagesPlaceholder from "./pages/admin/PagesPlaceholder";
+import FormsPlaceholder from "./pages/admin/FormsPlaceholder";
 
 const queryClient = new QueryClient();
 
@@ -34,17 +32,24 @@ const App = () => (
           <Route path="/impressum" element={<Impressum />} />
           <Route path="/data-privacy" element={<DataPrivacy />} />
           <Route path="/datenschutz" element={<Datenschutz />} />
-          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route
-            path="/admin/dashboard"
+            path="/admin"
             element={
               <ProtectedRoute>
-                <AdminDashboardPlaceholder />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="settings" element={<SettingsPage />} />
+            <Route path="header" element={<HeaderEditor />} />
+            <Route path="footer" element={<FooterEditor />} />
+            <Route path="pages" element={<PagesPlaceholder />} />
+            <Route path="forms" element={<FormsPlaceholder />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
