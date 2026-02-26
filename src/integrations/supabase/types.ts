@@ -14,6 +14,210 @@ export type Database = {
   }
   public: {
     Tables: {
+      footer_nav_items: {
+        Row: {
+          anchor: string
+          created_at: string
+          id: string
+          label: string
+          sort_order: number
+          visible: boolean
+        }
+        Insert: {
+          anchor: string
+          created_at?: string
+          id?: string
+          label: string
+          sort_order?: number
+          visible?: boolean
+        }
+        Update: {
+          anchor?: string
+          created_at?: string
+          id?: string
+          label?: string
+          sort_order?: number
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      form_fields: {
+        Row: {
+          created_at: string
+          field_type: Database["public"]["Enums"]["field_type"]
+          id: string
+          label: string
+          options: Json | null
+          placeholder: string | null
+          required: boolean
+          sort_order: number
+          visible: boolean
+        }
+        Insert: {
+          created_at?: string
+          field_type?: Database["public"]["Enums"]["field_type"]
+          id?: string
+          label: string
+          options?: Json | null
+          placeholder?: string | null
+          required?: boolean
+          sort_order?: number
+          visible?: boolean
+        }
+        Update: {
+          created_at?: string
+          field_type?: Database["public"]["Enums"]["field_type"]
+          id?: string
+          label?: string
+          options?: Json | null
+          placeholder?: string | null
+          required?: boolean
+          sort_order?: number
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      form_submissions: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+        }
+        Relationships: []
+      }
+      nav_items: {
+        Row: {
+          anchor: string
+          created_at: string
+          cta_url: string | null
+          id: string
+          is_cta: boolean
+          label: string
+          sort_order: number
+          visible: boolean
+        }
+        Insert: {
+          anchor: string
+          created_at?: string
+          cta_url?: string | null
+          id?: string
+          is_cta?: boolean
+          label: string
+          sort_order?: number
+          visible?: boolean
+        }
+        Update: {
+          anchor?: string
+          created_at?: string
+          cta_url?: string | null
+          id?: string
+          is_cta?: boolean
+          label?: string
+          sort_order?: number
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      pages: {
+        Row: {
+          admin_name: string
+          browser_title: string
+          created_at: string
+          draft_content: Json
+          id: string
+          is_default: boolean
+          is_published: boolean
+          live_content: Json
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          admin_name: string
+          browser_title: string
+          created_at?: string
+          draft_content?: Json
+          id?: string
+          is_default?: boolean
+          is_published?: boolean
+          live_content?: Json
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          admin_name?: string
+          browser_title?: string
+          created_at?: string
+          draft_content?: Json
+          id?: string
+          is_default?: boolean
+          is_published?: boolean
+          live_content?: Json
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          favicon_url: string | null
+          font_family: string
+          font_size_normal: string
+          font_size_small: string
+          font_size_subtitle: string
+          font_size_title: string
+          footer_logo_url: string | null
+          footer_text: string
+          id: string
+          linkedin_url: string
+          linkedin_visible: boolean
+          logo_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          favicon_url?: string | null
+          font_family?: string
+          font_size_normal?: string
+          font_size_small?: string
+          font_size_subtitle?: string
+          font_size_title?: string
+          footer_logo_url?: string | null
+          footer_text?: string
+          id?: string
+          linkedin_url?: string
+          linkedin_visible?: boolean
+          logo_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          favicon_url?: string | null
+          font_family?: string
+          font_size_normal?: string
+          font_size_small?: string
+          font_size_subtitle?: string
+          font_size_title?: string
+          footer_logo_url?: string | null
+          footer_text?: string
+          id?: string
+          linkedin_url?: string
+          linkedin_visible?: boolean
+          logo_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -47,6 +251,14 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      field_type:
+        | "text"
+        | "email"
+        | "phone"
+        | "textarea"
+        | "checkbox"
+        | "multi_select"
+        | "single_select"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -175,6 +387,15 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      field_type: [
+        "text",
+        "email",
+        "phone",
+        "textarea",
+        "checkbox",
+        "multi_select",
+        "single_select",
+      ],
     },
   },
 } as const
