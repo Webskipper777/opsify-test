@@ -1,30 +1,27 @@
 
 
-## Fix: Site blank due to options object/string mismatch
+## Fix: Connect CMS to public site + pre-fill block data
 
-### Root Cause
-The `form_fields` table stores `options` as `[{"id": "sales-operations", "label": "Sales Operations"}, ...]` but `LeadGenForm.tsx` and `BookingDialog.tsx` cast them as `string[]` and render `opt` directly in `<Label>{opt}</Label>`. React crashes because objects are not valid children.
+### Problem
+1. `Index.tsx` calls `usePageContent("home")` but the DB page has slug `/` — no match, site shows fallback
+2. All blocks have empty `data: {}` — even if slug matched, admin editors show empty fields
 
-### Changes
+### Plan
 
-**`src/components/LeadGenForm.tsx`** (lines 92, 135-139, 149-151):
-- Parse options as `{id: string, label: string}[]` or `string[]`
-- Extract display label: `typeof opt === "object" ? opt.label : opt`
-- Extract value for toggle/check: `typeof opt === "object" ? opt.id : opt`
+**1. Fix slug matching in `src/pages/Index.tsx`**
+- Change `usePageContent("home")` → `usePageContent("/")`
 
-**`src/components/BookingDialog.tsx`** (lines 86, 100, 102):
-- Same fix: handle options as either `{id, label}` objects or plain strings
+**2. Pre-fill all blocks with default content via DB migration**
+- Update the Home page's `draft_content` and `live_content` to include the actual default data for each block (hero titles, process steps, FAQ items, etc.) so admins see editable content immediately
+- This is a one-time data migration using UPDATE on the pages table
 
-Both files need the same pattern:
-```typescript
-const options = (field.options && Array.isArray(field.options)) ? field.options : [];
-const getOptValue = (opt: any) => typeof opt === "object" ? opt.id ?? opt.label : opt;
-const getOptLabel = (opt: any) => typeof opt === "object" ? opt.label : opt;
-```
+**3. Files changed**
+- `src/pages/Index.tsx` — one-line fix: slug `"home"` → `"/"`
+- Database migration — UPDATE pages SET draft_content/live_content with pre-filled block data for the Home page
 
-Then use `getOptValue(opt)` for keys/checks and `getOptLabel(opt)` for display text.
-
-### Files Modified
-- `src/components/LeadGenForm.tsx`
-- `src/components/BookingDialog.tsx`
+### How editing works after this fix
+1. Go to `/admin/pages` → click Home page
+2. Each block (Hero, Process, FAQ, etc.) will show its current content in editable fields
+3. Edit any field → Save Draft → Publish
+4. Public site at `/` immediately reflects changes
 
