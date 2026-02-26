@@ -1,47 +1,30 @@
 
 
-## Phase 5: Form Management
+## Fix: Site blank due to options object/string mismatch
 
-Replace `FormsPlaceholder` with two sub-pages under `/admin/forms`: a **Field Editor** and a **Submissions Viewer**.
+### Root Cause
+The `form_fields` table stores `options` as `[{"id": "sales-operations", "label": "Sales Operations"}, ...]` but `LeadGenForm.tsx` and `BookingDialog.tsx` cast them as `string[]` and render `opt` directly in `<Label>{opt}</Label>`. React crashes because objects are not valid children.
 
-### 5A: Form Field Editor (`src/pages/admin/FormFieldEditor.tsx`)
+### Changes
 
-Full CRUD for `form_fields` table:
-- Table listing all fields (label, type, required, visible, sort_order)
-- Add Field dialog: label, field_type (select from enum), placeholder, required toggle, visible toggle, options (JSONB textarea for multi_select/single_select)
-- Inline edit each field (same fields as add)
-- Delete field with confirmation
-- Reorder via move up/down buttons
-- Save updates individually per field (immediate save on change)
+**`src/components/LeadGenForm.tsx`** (lines 92, 135-139, 149-151):
+- Parse options as `{id: string, label: string}[]` or `string[]`
+- Extract display label: `typeof opt === "object" ? opt.label : opt`
+- Extract value for toggle/check: `typeof opt === "object" ? opt.id : opt`
 
-### 5B: Submissions Viewer (`src/pages/admin/FormSubmissions.tsx`)
+**`src/components/BookingDialog.tsx`** (lines 86, 100, 102):
+- Same fix: handle options as either `{id, label}` objects or plain strings
 
-- Table of all `form_submissions`, newest first
-- Each row shows created_at + flattened data columns (dynamically from JSONB keys)
-- Expandable row or detail dialog to see full submission data
-- Delete submission button
-- CSV export button: downloads all submissions as CSV
+Both files need the same pattern:
+```typescript
+const options = (field.options && Array.isArray(field.options)) ? field.options : [];
+const getOptValue = (opt: any) => typeof opt === "object" ? opt.id ?? opt.label : opt;
+const getOptLabel = (opt: any) => typeof opt === "object" ? opt.label : opt;
+```
 
-### 5C: Forms Layout (`src/pages/admin/FormsPage.tsx`)
+Then use `getOptValue(opt)` for keys/checks and `getOptLabel(opt)` for display text.
 
-- Tabs component with two tabs: "Fields" and "Submissions"
-- Renders FormFieldEditor or FormSubmissions based on active tab
-
-### Routing & File Changes
-
-**New files:**
-- `src/pages/admin/FormsPage.tsx` (tabs wrapper)
-- `src/pages/admin/FormFieldEditor.tsx`
-- `src/pages/admin/FormSubmissions.tsx`
-
-**Modified files:**
-- `src/App.tsx` — replace `FormsPlaceholder` import with `FormsPage`
-
-**Deleted files:**
-- `src/pages/admin/FormsPlaceholder.tsx`
-
-### Technical Details
-- No database migrations needed; `form_fields` and `form_submissions` tables already exist with correct RLS
-- CSV export uses client-side Blob generation (no new dependencies)
-- Field type enum values from DB: text, email, phone, textarea, checkbox, multi_select, single_select
+### Files Modified
+- `src/components/LeadGenForm.tsx`
+- `src/components/BookingDialog.tsx`
 
