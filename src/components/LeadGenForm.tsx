@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,112 +11,161 @@ import "react-phone-number-input/style.css";
 import { toast } from "@/hooks/use-toast";
 import type { CountryCode } from "libphonenumber-js";
 
-const serviceOptions = [
-  { id: "sales-operations", label: "Sales Operations" },
-  { id: "marketing-operations", label: "Marketing Operations" },
-  { id: "service-operations", label: "Service Operations" },
-  { id: "production-operations", label: "Production Operations" },
-  { id: "ai-implementation", label: "AI Implementation" },
-  { id: "integration", label: "Integration" },
-  { id: "other", label: "Other" },
-];
+interface LeadGenFormProps { data?: Record<string, any>; }
 
-const LeadGenForm = () => {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState<string | undefined>();
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [notes, setNotes] = useState("");
+const LeadGenForm = ({ data }: LeadGenFormProps) => {
+  const sectionTitle = data?.title ?? "Book a Free Consultation";
+  const sectionSubtitle = data?.subtitle ?? "Book a free consultation and get a quick operational diagnostic for your agency.";
+
+  const [formValues, setFormValues] = useState<Record<string, any>>({});
   const [defaultCountry, setDefaultCountry] = useState<CountryCode>("US");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { data: fields } = useQuery({
+    queryKey: ["public-form-fields"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("form_fields").select("*").eq("visible", true).order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
 
   useEffect(() => {
     fetch("https://ipapi.co/json/")
       .then((res) => res.json())
-      .then((data) => {
-        if (data.country_code) {
-          setDefaultCountry(data.country_code as CountryCode);
-        }
-      })
+      .then((d) => { if (d.country_code) setDefaultCountry(d.country_code as CountryCode); })
       .catch(() => setDefaultCountry("US"));
   }, []);
 
-  const handleServiceToggle = (serviceId: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(serviceId)
-        ? prev.filter((id) => id !== serviceId)
-        : [...prev, serviceId]
-    );
+  const setValue = (key: string, value: any) => setFormValues(prev => ({ ...prev, [key]: value }));
+
+  const toggleMultiSelect = (key: string, option: string) => {
+    setFormValues(prev => {
+      const current = (prev[key] as string[]) || [];
+      return { ...prev, [key]: current.includes(option) ? current.filter((o: string) => o !== option) : [...current, option] };
+    });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firstName.trim() || !lastName.trim() || !email.trim()) {
-      toast({ title: "Missing required fields", description: "Please fill in all required fields.", variant: "destructive" });
-      return;
+    if (!fields) return;
+
+    // Validate required
+    for (const f of fields) {
+      if (f.required) {
+        const v = formValues[f.label];
+        if (!v || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && v.length === 0)) {
+          toast({ title: "Missing required field", description: `Please fill in "${f.label}"`, variant: "destructive" });
+          return;
+        }
+      }
     }
+
     setIsSubmitting(true);
-    setTimeout(() => {
+    const { error } = await supabase.from("form_submissions").insert({ data: formValues });
+    setIsSubmitting(false);
+
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
       toast({ title: "Request submitted!", description: "You'll be contacted within 24 hours to schedule your consultation." });
-      setFirstName(""); setLastName(""); setEmail(""); setPhone(undefined); setSelectedServices([]); setNotes("");
-      setIsSubmitting(false);
-    }, 1000);
+      setFormValues({});
+    }
   };
+
+  // Fallback: if no fields in DB, render nothing special
+  const hasFields = fields && fields.length > 0;
 
   return (
     <section id="booking" className="py-16 relative">
       <div className="section-container max-w-2xl">
         <div className="text-center mb-10">
-          <h2 className="section-title mb-4">Book a Free Consultation</h2>
-          <p className="section-subtitle mx-auto">
-            Book a free consultation and get a quick operational diagnostic for your agency.
-          </p>
+          <h2 className="section-title mb-4">{sectionTitle}</h2>
+          <p className="section-subtitle mx-auto">{sectionSubtitle}</p>
         </div>
-
         <div className="card-glow p-5 md:p-10">
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="fn" className="text-foreground">First Name <span className="text-destructive">*</span></Label>
-                <Input id="fn" placeholder="John" value={firstName} onChange={(e) => setFirstName(e.target.value)} required className="bg-background border-border" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="ln" className="text-foreground">Last Name <span className="text-destructive">*</span></Label>
-                <Input id="ln" placeholder="Doe" value={lastName} onChange={(e) => setLastName(e.target.value)} required className="bg-background border-border" />
-              </div>
-            </div>
+            {hasFields ? fields.map((field) => {
+              const key = field.label;
+              const val = formValues[key] ?? "";
+              const options = (field.options && typeof field.options === "object" && Array.isArray(field.options)) ? field.options as string[] : [];
 
-            <div className="space-y-2">
-              <Label htmlFor="em" className="text-foreground">Email Address <span className="text-destructive">*</span></Label>
-              <Input id="em" type="email" placeholder="john@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="bg-background border-border" />
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-foreground">Phone Number</Label>
-              <PhoneInput international defaultCountry={defaultCountry} value={phone} onChange={setPhone} placeholder="Enter phone number" className="phone-input-custom" />
-            </div>
-
-            <div className="space-y-3">
-              <Label className="text-foreground">Services Interested In</Label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {serviceOptions.map((service) => (
-                  <div key={service.id} className="flex items-center space-x-2">
-                    <Checkbox id={`form-${service.id}`} checked={selectedServices.includes(service.id)} onCheckedChange={() => handleServiceToggle(service.id)} />
-                    <Label htmlFor={`form-${service.id}`} className="text-sm font-normal text-muted-foreground cursor-pointer">{service.label}</Label>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="notes" className="text-foreground">Notes</Label>
-              <Textarea id="notes" placeholder="Describe your current challenges..." value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="bg-background border-border resize-none" />
-            </div>
-
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Submit Request"}
-            </Button>
+              switch (field.field_type) {
+                case "text":
+                  return (
+                    <div key={field.id} className="space-y-2">
+                      <Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                      <Input placeholder={field.placeholder ?? ""} value={val} onChange={e => setValue(key, e.target.value)} className="bg-background border-border" />
+                    </div>
+                  );
+                case "email":
+                  return (
+                    <div key={field.id} className="space-y-2">
+                      <Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                      <Input type="email" placeholder={field.placeholder ?? ""} value={val} onChange={e => setValue(key, e.target.value)} className="bg-background border-border" />
+                    </div>
+                  );
+                case "phone":
+                  return (
+                    <div key={field.id} className="space-y-2">
+                      <Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                      <PhoneInput international defaultCountry={defaultCountry} value={val || undefined} onChange={(v) => setValue(key, v)} placeholder={field.placeholder ?? "Enter phone number"} className="phone-input-custom" />
+                    </div>
+                  );
+                case "textarea":
+                  return (
+                    <div key={field.id} className="space-y-2">
+                      <Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                      <Textarea placeholder={field.placeholder ?? ""} value={val} onChange={e => setValue(key, e.target.value)} rows={3} className="bg-background border-border resize-none" />
+                    </div>
+                  );
+                case "checkbox":
+                  return (
+                    <div key={field.id} className="flex items-center space-x-2">
+                      <Checkbox checked={!!val} onCheckedChange={v => setValue(key, v)} />
+                      <Label className="text-sm font-normal text-muted-foreground cursor-pointer">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                    </div>
+                  );
+                case "multi_select":
+                  return (
+                    <div key={field.id} className="space-y-3">
+                      <Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {options.map((opt: string) => (
+                          <div key={opt} className="flex items-center space-x-2">
+                            <Checkbox checked={((formValues[key] as string[]) || []).includes(opt)} onCheckedChange={() => toggleMultiSelect(key, opt)} />
+                            <Label className="text-sm font-normal text-muted-foreground cursor-pointer">{opt}</Label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                case "single_select":
+                  return (
+                    <div key={field.id} className="space-y-3">
+                      <Label className="text-foreground">{field.label} {field.required && <span className="text-destructive">*</span>}</Label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {options.map((opt: string) => (
+                          <div key={opt} className="flex items-center space-x-2">
+                            <Checkbox checked={val === opt} onCheckedChange={() => setValue(key, val === opt ? "" : opt)} />
+                            <Label className="text-sm font-normal text-muted-foreground cursor-pointer">{opt}</Label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                default:
+                  return null;
+              }
+            }) : (
+              <p className="text-muted-foreground text-center">No form fields configured yet.</p>
+            )}
+            {hasFields && (
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? "Submitting..." : "Submit Request"}
+              </Button>
+            )}
           </form>
         </div>
       </div>

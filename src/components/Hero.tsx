@@ -2,7 +2,17 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import BookingDialog from "./BookingDialog";
 
-const Hero = () => {
+interface HeroProps {
+  data?: Record<string, any>;
+}
+
+const Hero = ({ data }: HeroProps) => {
+  const title = data?.title;
+  const subtitle = data?.subtitle ?? "Simplifying your daily business operations with automations and AI — freeing you and your team from repetitive work and operational overload.";
+  const ctaText = data?.cta_text ?? "Book Free Audit";
+  const secondaryCtaText = data?.secondary_cta_text ?? "View Cases";
+  const secondaryCtaAnchor = data?.secondary_cta_anchor ?? "#reviews";
+
   return (
     <section className="relative py-16 md:py-24 overflow-hidden">
       {/* Background glow */}
@@ -14,22 +24,26 @@ const Hero = () => {
           {/* Content */}
           <div className="animate-fade-in">
             <h1 className="section-title mb-6">
-              Turn operational{" "}
-              <span className="text-accent">chaos</span> into{" "}
-              <span className="text-gradient">reliable workflow</span>
+              {title ? (
+                <span dangerouslySetInnerHTML={{ __html: title }} />
+              ) : (
+                <>
+                  Turn operational{" "}
+                  <span className="text-accent">chaos</span> into{" "}
+                  <span className="text-gradient">reliable workflow</span>
+                </>
+              )}
             </h1>
-            <p className="section-subtitle mb-6 md:mb-10">
-              Simplifying your daily business operations with automations and AI — freeing you and your team from repetitive work and operational overload.
-            </p>
+            <p className="section-subtitle mb-6 md:mb-10">{subtitle}</p>
             <div className="flex flex-wrap gap-4">
               <BookingDialog>
                 <Button size="lg">
-                  Book Free Audit
+                  {ctaText}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </BookingDialog>
               <Button variant="outline" size="lg" asChild>
-                <a href="#reviews">View Cases</a>
+                <a href={secondaryCtaAnchor}>{secondaryCtaText}</a>
               </Button>
             </div>
           </div>
