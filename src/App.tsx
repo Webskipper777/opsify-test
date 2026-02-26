@@ -18,7 +18,7 @@ import HeaderEditor from "./pages/admin/HeaderEditor";
 import FooterEditor from "./pages/admin/FooterEditor";
 import PageList from "./pages/admin/PageList";
 import PageEditor from "./pages/admin/PageEditor";
-import FormsPlaceholder from "./pages/admin/FormsPlaceholder";
+import FormsPage from "./pages/admin/FormsPage";
 
 const queryClient = new QueryClient();
 
@@ -50,7 +50,7 @@ const App = () => (
             <Route path="footer" element={<FooterEditor />} />
             <Route path="pages" element={<PageList />} />
             <Route path="pages/:id" element={<PageEditor />} />
-            <Route path="forms" element={<FormsPlaceholder />} />
+            <Route path="forms" element={<FormsPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
