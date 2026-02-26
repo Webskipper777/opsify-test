@@ -1,136 +1,61 @@
 
 
-## Full CMS-Powered Landing Site with Admin Panel
+## Phase 2 + 3: Database Schema & Admin Dashboard
 
-This is a large-scale project. I will break it into 6 implementation phases, each deliverable independently.
+This will create the CMS database tables and build the admin dashboard UI so you have a functional back-office instead of the placeholder.
 
----
+### Phase 2: Database Migration
 
-### Phase 1: Admin Authentication (foundation)
+Create all CMS tables in a single migration:
 
-**Database changes:**
-- Create the admin user via Supabase Auth signup with `mike@opsify.biz` / `0ps2026@` (the existing trigger auto-assigns admin role)
+1. **`site_settings`** — favicon_url, logo_url, footer_logo_url, footer_text, linkedin_url, linkedin_visible, font_family, font sizes (title/subtitle/normal/small), updated_at. Single row, seeded with current defaults.
 
-**New files:**
-- `src/pages/AdminLogin.tsx` -- Login form with show/hide password toggle, "Forgot password" link, generic error message "Invalid login or password", redirect to `/admin/dashboard`
-- `src/pages/ResetPassword.tsx` -- Detects `type=recovery` in URL hash, new password + confirm form, calls `updateUser()`
-- `src/components/ProtectedRoute.tsx` -- Checks auth + admin role via `has_role()` RPC, redirects to `/admin/login`
+2. **`nav_items`** — label, anchor, visible, sort_order, is_cta, cta_url. Seeded with: Solutions, Technologies, Process, Projects + CTA "Book Free Audit".
 
-**Modified files:**
-- `src/App.tsx` -- Add routes: `/admin` redirects to `/admin/dashboard`, `/admin/login`, `/reset-password`, `/admin/dashboard` (protected)
+3. **`footer_nav_items`** — label, anchor, visible, sort_order. Seeded with current footer links.
 
----
+4. **`pages`** — admin_name, browser_title, slug, is_published, draft_content (JSONB), live_content (JSONB), sort_order, is_default, created_at, updated_at. Seeded with Home (all current blocks as JSONB), Impressum, Data Privacy, Datenschutz.
 
-### Phase 2: Database Schema for CMS Content
+5. **`form_fields`** — label, field_type (enum: text, email, phone, textarea, checkbox, multi_select, single_select), placeholder, required, visible, options (JSONB), sort_order. Seeded with current LeadGenForm fields.
 
-**New tables (via migrations):**
+6. **`form_submissions`** — data (JSONB), created_at.
 
-```text
-site_settings
-  id, favicon_url, logo_url, footer_logo_url, footer_text,
-  linkedin_url, linkedin_visible, font_family,
-  font_size_title, font_size_subtitle, font_size_normal, font_size_small,
-  updated_at
+7. **RLS policies** — admin-only INSERT/UPDATE/DELETE on all tables; public SELECT on site_settings, nav_items, footer_nav_items, published pages, form_fields. Admin-only SELECT on form_submissions.
 
-nav_items
-  id, label, anchor, visible, sort_order, is_cta, cta_url
-
-footer_nav_items
-  id, label, anchor, visible, sort_order
-
-pages
-  id, admin_name, browser_title, slug, is_published,
-  draft_content (JSONB), live_content (JSONB),
-  sort_order, is_default, created_at, updated_at
-
-form_fields
-  id, label, field_type (enum), placeholder, required, visible,
-  options (JSONB for multi/single select), sort_order
-
-form_submissions
-  id, data (JSONB), created_at
-```
-
-All tables have RLS: admin-only for mutations, public SELECT on published content.
-
-**Seed data:** Insert current hardcoded content (Hero, Expertise, Results, Services, Process, ServicesDetail, ProjectsDelivered, CTA, LeadGenForm, FAQ) as JSONB blocks into the `pages` table for the Home page. Insert Impressum, Data Privacy, Datenschutz as separate pages.
-
----
+8. **Storage bucket** — `site-assets` (public) for uploads.
 
 ### Phase 3: Admin Dashboard & Layout
 
 **New files:**
-- `src/components/admin/AdminLayout.tsx` -- Sidebar layout using SidebarProvider with nav: Dashboard, Pages, Forms, Settings
-- `src/pages/admin/Dashboard.tsx` -- Overview: recent submissions count, page count, quick links
-- `src/pages/admin/Settings.tsx` -- General settings: favicon upload, typography picker (Google Fonts dropdown), font size controls
-- `src/pages/admin/HeaderEditor.tsx` -- Logo upload, nav item management (add/edit/remove/reorder/toggle), CTA button config
-- `src/pages/admin/FooterEditor.tsx` -- Footer logo upload, text editor, LinkedIn toggle + URL, footer nav links
 
-**Storage:**
-- Create `site-assets` bucket (public) for favicon, logos, and media uploads
+- `src/components/admin/AdminLayout.tsx` — Sidebar with nav items: Dashboard, Pages, Forms, Header, Footer, Settings. Logout button. Uses existing SidebarProvider.
 
----
+- `src/pages/admin/Dashboard.tsx` — Overview cards: total pages, published pages, total submissions, recent submissions list.
 
-### Phase 4: Page & Block Editor
+- `src/pages/admin/Settings.tsx` — Form to edit site_settings: favicon upload, Google Fonts dropdown (curated list of ~20 fonts), font size inputs for title/subtitle/normal/small.
 
-**New files:**
-- `src/pages/admin/PageList.tsx` -- List all pages (published first, unpublished last), add new page button, publish/unpublish actions
-- `src/pages/admin/PageEditor.tsx` -- Edit page metadata (admin name, browser title, slug) + block editor
-- `src/components/admin/BlockEditor.tsx` -- Renders list of blocks from JSONB, drag-and-drop reorder, per-block controls:
-  - Rich text editing (bold, italic, headings, lists, links) using a lightweight editor
-  - Image/video upload per block (stored in `site-assets` bucket)
-  - Show/hide toggle per element
-  - Block-specific controls:
-    - **Expertise Slider**: add/edit/remove/reorder items
-    - **Process/Approach**: editable steps, show/hide individual steps
-    - **Projects**: card count selector, 1-3 photos per card
-    - **FAQ**: add/edit/delete/reorder Q&A pairs, toggle visibility
+- `src/pages/admin/HeaderEditor.tsx` — Logo upload, nav items table with inline editing (label, anchor, visible toggle, sort order), CTA button config.
 
-**Publishing model:** Edits save to `draft_content` JSONB. "Publish" copies `draft_content` to `live_content`.
-
----
-
-### Phase 5: Form Management & Submissions
-
-**New files:**
-- `src/pages/admin/FormEditor.tsx` -- Edit form heading/subtext, add/remove/reorder fields, field type picker (text, phone, email, multi-select, single-select, textarea, checkbox), options editor for select types
-- `src/pages/admin/FormSubmissions.tsx` -- Table view of all submissions with data columns, export capability
+- `src/pages/admin/FooterEditor.tsx` — Footer logo upload, footer text editor, LinkedIn toggle + URL, footer nav links management.
 
 **Modified files:**
-- `src/components/LeadGenForm.tsx` -- Fetch form config from database, render fields dynamically, save submissions to `form_submissions` table
-- `src/components/BookingDialog.tsx` -- Same dynamic form rendering
 
----
+- `src/App.tsx` — Replace placeholder dashboard with real routes: `/admin/dashboard`, `/admin/settings`, `/admin/header`, `/admin/footer`, `/admin/pages`, `/admin/forms`. All wrapped in ProtectedRoute + AdminLayout.
 
-### Phase 6: Dynamic Public Site Rendering
+### Technical Details
 
-**New files:**
-- `src/hooks/useSiteSettings.ts` -- Fetch site_settings, nav_items, footer_nav_items
-- `src/hooks/usePageContent.ts` -- Fetch `live_content` for a given page slug
-- `src/components/DynamicBlockRenderer.tsx` -- Takes JSONB block array, renders the appropriate component for each block type
+- JSONB block schema for Home page seed data:
+  ```json
+  [
+    { "type": "hero", "id": "...", "visible": true, "sort_order": 0, "data": { "title": "...", "subtitle": "...", ... } },
+    { "type": "expertise", "id": "...", "visible": true, "sort_order": 1, "data": { "items": [...] } },
+    ...
+  ]
+  ```
 
-**Modified files:**
-- `src/components/Navbar.tsx` -- Render from database (logo, nav items, CTA)
-- `src/components/Footer.tsx` -- Render from database (logo, text, links, LinkedIn)
-- `src/pages/Index.tsx` -- Fetch Home page `live_content`, render via DynamicBlockRenderer
-- `src/pages/Impressum.tsx`, `DataPrivacy.tsx`, `Datenschutz.tsx` -- Render from database content
-- `src/App.tsx` -- Dynamic route generation for CMS-managed pages
-- `index.html` -- Dynamic favicon from site_settings
+- Each block type maps to current component props (Hero, ExpertiseSlider, Results, Services, Process, ServicesDetail, ProjectsDelivered, CTABlock, LeadGenForm, FAQ).
 
-**Typography:** Apply global font from `site_settings.font_family` via Google Fonts dynamic import + CSS variable override.
+- Storage bucket created via migration using `insert into storage.buckets`.
 
----
-
-### Technical Decisions
-
-- **Rich text**: Use a lightweight contenteditable approach or integrate Tiptap (would need to add dependency)
-- **Drag-and-drop**: Use `@dnd-kit/core` for block/field reordering (new dependency)
-- **Image optimization**: Resize/compress client-side before upload using canvas API
-- **JSONB block schema**: Each block has `{ type, id, visible, sort_order, data }` where `data` varies by block type
-
-### Implementation Order
-
-Phases 1-2 are foundational. Phase 3 builds the admin shell. Phases 4-5 add content management. Phase 6 connects everything to the public site.
-
-I recommend implementing one phase at a time, testing each before moving on.
+- Font picker uses a curated list: Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Raleway, Nunito, Source Sans Pro, PT Sans, Work Sans, DM Sans, Plus Jakarta Sans, Outfit, Space Grotesk, Manrope, Figtree, Geist.
 
