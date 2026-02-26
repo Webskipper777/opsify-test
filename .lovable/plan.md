@@ -1,61 +1,76 @@
 
 
-## Phase 2 + 3: Database Schema & Admin Dashboard
+## Phase 4: Page List + Block Editor
 
-This will create the CMS database tables and build the admin dashboard UI so you have a functional back-office instead of the placeholder.
+This is a large phase. I'll split it into two sub-steps to keep each deliverable manageable.
 
-### Phase 2: Database Migration
+### Step 4A: Page List & Page Editor Shell
 
-Create all CMS tables in a single migration:
+**Replace** `src/pages/admin/PagesPlaceholder.tsx` with a full **PageList** component:
+- Table of all pages (admin_name, slug, published status, actions)
+- "Add Page" button — creates new page with empty `draft_content`
+- Edit button → navigates to `/admin/pages/:id`
+- Publish / Unpublish toggle (copies `draft_content` → `live_content` on publish)
+- Delete page (with confirmation dialog, prevent deleting `is_default` pages)
 
-1. **`site_settings`** — favicon_url, logo_url, footer_logo_url, footer_text, linkedin_url, linkedin_visible, font_family, font sizes (title/subtitle/normal/small), updated_at. Single row, seeded with current defaults.
+**New file** `src/pages/admin/PageEditor.tsx`:
+- Fetches page by ID, edits metadata (admin_name, browser_title, slug)
+- Renders block list from `draft_content` JSONB
+- Each block shows: type label, visibility toggle, move up/down buttons, delete button
+- "Add Block" button with block type selector (hero, expertise, results, services, process, services_detail, projects, cta, lead_form, faq)
+- "Save Draft" button — saves `draft_content` to database
+- "Publish" button — copies `draft_content` to `live_content` and sets `is_published = true`
+- Back button to page list
 
-2. **`nav_items`** — label, anchor, visible, sort_order, is_cta, cta_url. Seeded with: Solutions, Technologies, Process, Projects + CTA "Book Free Audit".
+### Step 4B: Per-Block Editors
 
-3. **`footer_nav_items`** — label, anchor, visible, sort_order. Seeded with current footer links.
+**New file** `src/components/admin/BlockEditor.tsx` — dispatcher that renders the correct editor based on `block.type`:
 
-4. **`pages`** — admin_name, browser_title, slug, is_published, draft_content (JSONB), live_content (JSONB), sort_order, is_default, created_at, updated_at. Seeded with Home (all current blocks as JSONB), Impressum, Data Privacy, Datenschutz.
+Each block editor is an inline form that edits the block's `data` object:
 
-5. **`form_fields`** — label, field_type (enum: text, email, phone, textarea, checkbox, multi_select, single_select), placeholder, required, visible, options (JSONB), sort_order. Seeded with current LeadGenForm fields.
+- **HeroBlockEditor** — title, subtitle, primary CTA text, secondary CTA text/anchor
+- **ExpertiseBlockEditor** — section title/subtitle, items list (name + icon class), add/remove/reorder
+- **ResultsBlockEditor** — section title/subtitle, value prop cards (icon, title, description), add/remove
+- **ServicesBlockEditor** — section title/subtitle, solution cards (icon, title, description), add/remove
+- **ProcessBlockEditor** — section title/subtitle, steps (number, title, description, image URL), add/remove/reorder
+- **ServicesDetailBlockEditor** — section title/subtitle, service detail groups (title, accent, items list), add/remove
+- **ProjectsBlockEditor** — section title/subtitle, project cards (title, subtitle, metrics, images, description, stack, testimonial), add/remove
+- **CTABlockEditor** — heading, subtext, button text, benefits list
+- **LeadFormBlockEditor** — section title/subtitle (form fields managed separately in Phase 5)
+- **FAQBlockEditor** — section title/subtitle, Q&A pairs, add/remove/reorder, visibility toggle per item
 
-6. **`form_submissions`** — data (JSONB), created_at.
+All editors update the parent's state; saving happens at the page level (Save Draft button).
 
-7. **RLS policies** — admin-only INSERT/UPDATE/DELETE on all tables; public SELECT on site_settings, nav_items, footer_nav_items, published pages, form_fields. Admin-only SELECT on form_submissions.
+### Routing Change
 
-8. **Storage bucket** — `site-assets` (public) for uploads.
-
-### Phase 3: Admin Dashboard & Layout
-
-**New files:**
-
-- `src/components/admin/AdminLayout.tsx` — Sidebar with nav items: Dashboard, Pages, Forms, Header, Footer, Settings. Logout button. Uses existing SidebarProvider.
-
-- `src/pages/admin/Dashboard.tsx` — Overview cards: total pages, published pages, total submissions, recent submissions list.
-
-- `src/pages/admin/Settings.tsx` — Form to edit site_settings: favicon upload, Google Fonts dropdown (curated list of ~20 fonts), font size inputs for title/subtitle/normal/small.
-
-- `src/pages/admin/HeaderEditor.tsx` — Logo upload, nav items table with inline editing (label, anchor, visible toggle, sort order), CTA button config.
-
-- `src/pages/admin/FooterEditor.tsx` — Footer logo upload, footer text editor, LinkedIn toggle + URL, footer nav links management.
-
-**Modified files:**
-
-- `src/App.tsx` — Replace placeholder dashboard with real routes: `/admin/dashboard`, `/admin/settings`, `/admin/header`, `/admin/footer`, `/admin/pages`, `/admin/forms`. All wrapped in ProtectedRoute + AdminLayout.
+**Modified** `src/App.tsx`:
+- Add route `/admin/pages/:id` → `PageEditor`
+- Replace `PagesPlaceholder` import with `PageList`
 
 ### Technical Details
 
-- JSONB block schema for Home page seed data:
-  ```json
-  [
-    { "type": "hero", "id": "...", "visible": true, "sort_order": 0, "data": { "title": "...", "subtitle": "...", ... } },
-    { "type": "expertise", "id": "...", "visible": true, "sort_order": 1, "data": { "items": [...] } },
-    ...
-  ]
-  ```
+- Block reordering uses simple move-up/move-down buttons (no drag-and-drop dependency needed — keeps it simple)
+- Block schema: `{ type: string, id: string, visible: boolean, sort_order: number, data: Record<string, any> }`
+- Image fields in blocks are text URL inputs for now (image upload can be added later)
+- All JSONB mutations happen client-side; single `UPDATE pages SET draft_content = $1` on save
+- No new database migrations needed — existing `pages` table with `draft_content`/`live_content` JSONB columns is sufficient
 
-- Each block type maps to current component props (Hero, ExpertiseSlider, Results, Services, Process, ServicesDetail, ProjectsDelivered, CTABlock, LeadGenForm, FAQ).
+### New Files
+- `src/pages/admin/PageList.tsx`
+- `src/pages/admin/PageEditor.tsx`
+- `src/components/admin/BlockEditor.tsx`
+- `src/components/admin/block-editors/HeroBlockEditor.tsx`
+- `src/components/admin/block-editors/ExpertiseBlockEditor.tsx`
+- `src/components/admin/block-editors/ResultsBlockEditor.tsx`
+- `src/components/admin/block-editors/ServicesBlockEditor.tsx`
+- `src/components/admin/block-editors/ProcessBlockEditor.tsx`
+- `src/components/admin/block-editors/ServicesDetailBlockEditor.tsx`
+- `src/components/admin/block-editors/ProjectsBlockEditor.tsx`
+- `src/components/admin/block-editors/CTABlockEditor.tsx`
+- `src/components/admin/block-editors/LeadFormBlockEditor.tsx`
+- `src/components/admin/block-editors/FAQBlockEditor.tsx`
 
-- Storage bucket created via migration using `insert into storage.buckets`.
-
-- Font picker uses a curated list: Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Raleway, Nunito, Source Sans Pro, PT Sans, Work Sans, DM Sans, Plus Jakarta Sans, Outfit, Space Grotesk, Manrope, Figtree, Geist.
+### Modified Files
+- `src/App.tsx` — add PageEditor route
+- Delete `src/pages/admin/PagesPlaceholder.tsx` (replaced by PageList)
 
