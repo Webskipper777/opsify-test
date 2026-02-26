@@ -1,0 +1,54 @@
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Plus, Trash2 } from "lucide-react";
+import { BlockEditorProps } from "./types";
+
+interface Project {
+  title: string;
+  subtitle: string;
+  description: string;
+  metrics: string;
+  images: string;
+  stack: string;
+  testimonial: string;
+}
+
+const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
+  const d = block.data;
+  const projects: Project[] = d.projects ?? [];
+  const set = (key: string, value: any) => onChange({ ...d, [key]: value });
+  const setProject = (i: number, key: string, value: string) => {
+    const copy = [...projects];
+    copy[i] = { ...copy[i], [key]: value };
+    set("projects", copy);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div><Label>Section Title</Label><Input value={d.title ?? ""} onChange={(e) => set("title", e.target.value)} /></div>
+        <div><Label>Subtitle</Label><Input value={d.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} /></div>
+      </div>
+      <Label>Projects</Label>
+      {projects.map((p, i) => (
+        <div key={i} className="border rounded-md p-3 space-y-2">
+          <div className="flex gap-2 items-end">
+            <div className="flex-1"><Input placeholder="Title" value={p.title} onChange={(e) => setProject(i, "title", e.target.value)} /></div>
+            <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => set("projects", projects.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4" /></Button>
+          </div>
+          <Input placeholder="Subtitle" value={p.subtitle} onChange={(e) => setProject(i, "subtitle", e.target.value)} />
+          <Textarea placeholder="Description" value={p.description} onChange={(e) => setProject(i, "description", e.target.value)} rows={2} />
+          <Input placeholder="Metrics (comma-separated)" value={p.metrics} onChange={(e) => setProject(i, "metrics", e.target.value)} />
+          <Input placeholder="Image URLs (comma-separated)" value={p.images} onChange={(e) => setProject(i, "images", e.target.value)} />
+          <Input placeholder="Stack (comma-separated)" value={p.stack} onChange={(e) => setProject(i, "stack", e.target.value)} />
+          <Textarea placeholder="Testimonial" value={p.testimonial} onChange={(e) => setProject(i, "testimonial", e.target.value)} rows={2} />
+        </div>
+      ))}
+      <Button variant="outline" size="sm" onClick={() => set("projects", [...projects, { title: "", subtitle: "", description: "", metrics: "", images: "", stack: "", testimonial: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Project</Button>
+    </div>
+  );
+};
+
+export default ProjectsBlockEditor;

@@ -16,7 +16,8 @@ import Dashboard from "./pages/admin/Dashboard";
 import SettingsPage from "./pages/admin/SettingsPage";
 import HeaderEditor from "./pages/admin/HeaderEditor";
 import FooterEditor from "./pages/admin/FooterEditor";
-import PagesPlaceholder from "./pages/admin/PagesPlaceholder";
+import PageList from "./pages/admin/PageList";
+import PageEditor from "./pages/admin/PageEditor";
 import FormsPlaceholder from "./pages/admin/FormsPlaceholder";
 
 const queryClient = new QueryClient();
@@ -47,7 +48,8 @@ const App = () => (
             <Route path="settings" element={<SettingsPage />} />
             <Route path="header" element={<HeaderEditor />} />
             <Route path="footer" element={<FooterEditor />} />
-            <Route path="pages" element={<PagesPlaceholder />} />
+            <Route path="pages" element={<PageList />} />
+            <Route path="pages/:id" element={<PageEditor />} />
             <Route path="forms" element={<FormsPlaceholder />} />
           </Route>
           <Route path="*" element={<NotFound />} />
