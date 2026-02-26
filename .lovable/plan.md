@@ -1,76 +1,47 @@
 
 
-## Phase 4: Page List + Block Editor
+## Phase 5: Form Management
 
-This is a large phase. I'll split it into two sub-steps to keep each deliverable manageable.
+Replace `FormsPlaceholder` with two sub-pages under `/admin/forms`: a **Field Editor** and a **Submissions Viewer**.
 
-### Step 4A: Page List & Page Editor Shell
+### 5A: Form Field Editor (`src/pages/admin/FormFieldEditor.tsx`)
 
-**Replace** `src/pages/admin/PagesPlaceholder.tsx` with a full **PageList** component:
-- Table of all pages (admin_name, slug, published status, actions)
-- "Add Page" button — creates new page with empty `draft_content`
-- Edit button → navigates to `/admin/pages/:id`
-- Publish / Unpublish toggle (copies `draft_content` → `live_content` on publish)
-- Delete page (with confirmation dialog, prevent deleting `is_default` pages)
+Full CRUD for `form_fields` table:
+- Table listing all fields (label, type, required, visible, sort_order)
+- Add Field dialog: label, field_type (select from enum), placeholder, required toggle, visible toggle, options (JSONB textarea for multi_select/single_select)
+- Inline edit each field (same fields as add)
+- Delete field with confirmation
+- Reorder via move up/down buttons
+- Save updates individually per field (immediate save on change)
 
-**New file** `src/pages/admin/PageEditor.tsx`:
-- Fetches page by ID, edits metadata (admin_name, browser_title, slug)
-- Renders block list from `draft_content` JSONB
-- Each block shows: type label, visibility toggle, move up/down buttons, delete button
-- "Add Block" button with block type selector (hero, expertise, results, services, process, services_detail, projects, cta, lead_form, faq)
-- "Save Draft" button — saves `draft_content` to database
-- "Publish" button — copies `draft_content` to `live_content` and sets `is_published = true`
-- Back button to page list
+### 5B: Submissions Viewer (`src/pages/admin/FormSubmissions.tsx`)
 
-### Step 4B: Per-Block Editors
+- Table of all `form_submissions`, newest first
+- Each row shows created_at + flattened data columns (dynamically from JSONB keys)
+- Expandable row or detail dialog to see full submission data
+- Delete submission button
+- CSV export button: downloads all submissions as CSV
 
-**New file** `src/components/admin/BlockEditor.tsx` — dispatcher that renders the correct editor based on `block.type`:
+### 5C: Forms Layout (`src/pages/admin/FormsPage.tsx`)
 
-Each block editor is an inline form that edits the block's `data` object:
+- Tabs component with two tabs: "Fields" and "Submissions"
+- Renders FormFieldEditor or FormSubmissions based on active tab
 
-- **HeroBlockEditor** — title, subtitle, primary CTA text, secondary CTA text/anchor
-- **ExpertiseBlockEditor** — section title/subtitle, items list (name + icon class), add/remove/reorder
-- **ResultsBlockEditor** — section title/subtitle, value prop cards (icon, title, description), add/remove
-- **ServicesBlockEditor** — section title/subtitle, solution cards (icon, title, description), add/remove
-- **ProcessBlockEditor** — section title/subtitle, steps (number, title, description, image URL), add/remove/reorder
-- **ServicesDetailBlockEditor** — section title/subtitle, service detail groups (title, accent, items list), add/remove
-- **ProjectsBlockEditor** — section title/subtitle, project cards (title, subtitle, metrics, images, description, stack, testimonial), add/remove
-- **CTABlockEditor** — heading, subtext, button text, benefits list
-- **LeadFormBlockEditor** — section title/subtitle (form fields managed separately in Phase 5)
-- **FAQBlockEditor** — section title/subtitle, Q&A pairs, add/remove/reorder, visibility toggle per item
+### Routing & File Changes
 
-All editors update the parent's state; saving happens at the page level (Save Draft button).
+**New files:**
+- `src/pages/admin/FormsPage.tsx` (tabs wrapper)
+- `src/pages/admin/FormFieldEditor.tsx`
+- `src/pages/admin/FormSubmissions.tsx`
 
-### Routing Change
+**Modified files:**
+- `src/App.tsx` — replace `FormsPlaceholder` import with `FormsPage`
 
-**Modified** `src/App.tsx`:
-- Add route `/admin/pages/:id` → `PageEditor`
-- Replace `PagesPlaceholder` import with `PageList`
+**Deleted files:**
+- `src/pages/admin/FormsPlaceholder.tsx`
 
 ### Technical Details
-
-- Block reordering uses simple move-up/move-down buttons (no drag-and-drop dependency needed — keeps it simple)
-- Block schema: `{ type: string, id: string, visible: boolean, sort_order: number, data: Record<string, any> }`
-- Image fields in blocks are text URL inputs for now (image upload can be added later)
-- All JSONB mutations happen client-side; single `UPDATE pages SET draft_content = $1` on save
-- No new database migrations needed — existing `pages` table with `draft_content`/`live_content` JSONB columns is sufficient
-
-### New Files
-- `src/pages/admin/PageList.tsx`
-- `src/pages/admin/PageEditor.tsx`
-- `src/components/admin/BlockEditor.tsx`
-- `src/components/admin/block-editors/HeroBlockEditor.tsx`
-- `src/components/admin/block-editors/ExpertiseBlockEditor.tsx`
-- `src/components/admin/block-editors/ResultsBlockEditor.tsx`
-- `src/components/admin/block-editors/ServicesBlockEditor.tsx`
-- `src/components/admin/block-editors/ProcessBlockEditor.tsx`
-- `src/components/admin/block-editors/ServicesDetailBlockEditor.tsx`
-- `src/components/admin/block-editors/ProjectsBlockEditor.tsx`
-- `src/components/admin/block-editors/CTABlockEditor.tsx`
-- `src/components/admin/block-editors/LeadFormBlockEditor.tsx`
-- `src/components/admin/block-editors/FAQBlockEditor.tsx`
-
-### Modified Files
-- `src/App.tsx` — add PageEditor route
-- Delete `src/pages/admin/PagesPlaceholder.tsx` (replaced by PageList)
+- No database migrations needed; `form_fields` and `form_submissions` tables already exist with correct RLS
+- CSV export uses client-side Blob generation (no new dependencies)
+- Field type enum values from DB: text, email, phone, textarea, checkbox, multi_select, single_select
 
