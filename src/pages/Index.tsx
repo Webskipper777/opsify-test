@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlockRenderer from "@/components/BlockRenderer";
 import { usePageContent } from "@/hooks/usePageContent";
+import { Loader2 } from "lucide-react";
 
 // Fallback imports for when no CMS data exists
 import Hero from "@/components/Hero";
@@ -32,13 +33,17 @@ const FallbackContent = () => (
 );
 
 const Index = () => {
-  const { data: page } = usePageContent("/");
+  const { data: page, isLoading } = usePageContent("/");
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        {page && page.blocks.length > 0 ? (
+        {isLoading ? (
+          <div className="flex justify-center py-24">
+            <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          </div>
+        ) : page && page.blocks.length > 0 ? (
           <BlockRenderer blocks={page.blocks} />
         ) : (
           <FallbackContent />
