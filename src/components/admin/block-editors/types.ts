@@ -22,4 +22,5 @@ export const BLOCK_TYPES = [
   { value: "cta", label: "CTA" },
   { value: "lead_form", label: "Lead Form" },
   { value: "faq", label: "FAQ" },
+  { value: "richtext", label: "Rich Text" },
 ] as const;

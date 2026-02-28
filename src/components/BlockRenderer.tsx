@@ -9,6 +9,7 @@ import ProjectsDelivered from "./ProjectsDelivered";
 import CTABlock from "./CTABlock";
 import LeadGenForm from "./LeadGenForm";
 import FAQ from "./FAQ";
+import RichTextBlock from "./RichTextBlock";
 
 const blockMap: Record<string, React.ComponentType<{ data?: Record<string, any> }>> = {
   hero: Hero,
@@ -21,6 +22,7 @@ const blockMap: Record<string, React.ComponentType<{ data?: Record<string, any> 
   cta: CTABlock,
   lead_form: LeadGenForm,
   faq: FAQ,
+  richtext: RichTextBlock,
 };
 
 const BlockRenderer = ({ blocks }: { blocks: Block[] }) => {
