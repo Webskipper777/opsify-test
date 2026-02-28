@@ -8,10 +8,11 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Loader2, ArrowLeft, Plus, ChevronUp, ChevronDown, Trash2, Save, Globe } from "lucide-react";
+import { Loader2, ArrowLeft, Plus, ChevronUp, ChevronDown, Trash2, Save, Globe, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Block, BLOCK_TYPES } from "@/components/admin/block-editors/types";
 import BlockEditor from "@/components/admin/BlockEditor";
+import BlockPreview from "@/components/admin/BlockPreview";
 import { Json } from "@/integrations/supabase/types";
 
 const PageEditor = () => {
@@ -25,6 +26,7 @@ const PageEditor = () => {
   const [slug, setSlug] = useState("");
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [dirty, setDirty] = useState(false);
+  const [previewBlockId, setPreviewBlockId] = useState<string | null>(null);
 
   const { data: page, isLoading } = useQuery({
     queryKey: ["admin-page", id],
@@ -174,6 +176,9 @@ const PageEditor = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium">{label}</span>
                   <div className="flex items-center gap-1">
+                    <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setPreviewBlockId(previewBlockId === block.id ? null : block.id)}>
+                      {previewBlockId === block.id ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </Button>
                     <Switch checked={block.visible} onCheckedChange={() => toggleBlockVisibility(i)} />
                     <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => moveBlock(i, -1)} disabled={i === 0}><ChevronUp className="h-4 w-4" /></Button>
                     <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => moveBlock(i, 1)} disabled={i === blocks.length - 1}><ChevronDown className="h-4 w-4" /></Button>
@@ -183,6 +188,7 @@ const PageEditor = () => {
               </CardHeader>
               <CardContent className="px-4 pb-4">
                 <BlockEditor block={block} onChange={(data) => updateBlockData(i, data)} />
+                {previewBlockId === block.id && <BlockPreview block={block} />}
               </CardContent>
             </Card>
           );
