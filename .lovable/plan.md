@@ -1,27 +1,27 @@
 
 
-## Fix: Connect CMS to public site + pre-fill block data
+## Live Preview в редакторе блоков
 
-### Problem
-1. `Index.tsx` calls `usePageContent("home")` but the DB page has slug `/` — no match, site shows fallback
-2. All blocks have empty `data: {}` — even if slug matched, admin editors show empty fields
+### Идея
+Добавить в каждый блок в PageEditor кнопку "Preview", которая разворачивает под формой редактирования live-preview — рендер реального фронтового компонента с текущими данными. Используем уже существующий `BlockRenderer` / `blockMap`.
 
-### Plan
+### Реализация
 
-**1. Fix slug matching in `src/pages/Index.tsx`**
-- Change `usePageContent("home")` → `usePageContent("/")`
+**1. Новый компонент `src/components/admin/BlockPreview.tsx`**
+- Импортирует тот же `blockMap` из `BlockRenderer.tsx`
+- Принимает `block: Block`
+- Рендерит фронтовый компонент внутри контейнера с масштабированием (`transform: scale(0.5)`, `transform-origin: top left`) и ограниченной высотой, чтобы preview не ломал layout админки
+- Оборачивает в `<div className="border rounded-lg overflow-hidden bg-background">` для визуальной изоляции
 
-**2. Pre-fill all blocks with default content via DB migration**
-- Update the Home page's `draft_content` and `live_content` to include the actual default data for each block (hero titles, process steps, FAQ items, etc.) so admins see editable content immediately
-- This is a one-time data migration using UPDATE on the pages table
+**2. Обновление `src/pages/admin/PageEditor.tsx`**
+- Добавить state `previewBlockId: string | null` для toggle
+- В каждый блок-Card добавить кнопку Eye/EyeOff рядом с остальными кнопками
+- Под `<BlockEditor>` условно рендерить `<BlockPreview block={block} />` когда preview активен
 
-**3. Files changed**
-- `src/pages/Index.tsx` — one-line fix: slug `"home"` → `"/"`
-- Database migration — UPDATE pages SET draft_content/live_content with pre-filled block data for the Home page
+### Результат
+Каждый блок в админке получает toggle "Preview" — при нажатии под формой появляется уменьшенная копия реального фронтового блока с актуальными данными. Редактируешь поле — preview обновляется в реальном времени.
 
-### How editing works after this fix
-1. Go to `/admin/pages` → click Home page
-2. Each block (Hero, Process, FAQ, etc.) will show its current content in editable fields
-3. Edit any field → Save Draft → Publish
-4. Public site at `/` immediately reflects changes
+### Файлы
+- Создать: `src/components/admin/BlockPreview.tsx`
+- Изменить: `src/pages/admin/PageEditor.tsx`
 
