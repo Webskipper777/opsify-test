@@ -2,32 +2,20 @@
 
 ## Problem
 
-On the homepage (`/`), there's no loading state. While CMS data loads:
-1. `page` is `undefined` → `FallbackContent` renders (hardcoded components)
-2. Data arrives → `BlockRenderer` renders (CMS components)
+There are 6 duplicate page records in the database for the 3 legal pages:
+- `/impressum` (old, no content) and `impressum` (new, has rich text content)
+- `/data-privacy` (old, no content) and `data-privacy` (new, has rich text content)
+- `/datenschutz` (old, no content) and `datenschutz` (new, has rich text content)
 
-The user sees a flash of hardcoded content replaced by CMS content — "two versions."
-
-The legal pages (Impressum, etc.) already have a `Loader2` spinner during loading. The homepage does not.
+The frontend queries slugs **without** leading slash, so the old `/`-prefixed records are dead entries.
 
 ## Fix
 
-**`src/pages/Index.tsx`** — Add `isLoading` from `usePageContent` and show a spinner while loading, preventing the fallback from flashing before CMS data arrives.
+Delete the 3 old duplicate records from the `pages` table where slug starts with `/` (except the homepage `/` which is correct):
 
-```tsx
-const { data: page, isLoading } = usePageContent("/");
-
-// In render:
-{isLoading ? (
-  <div className="flex justify-center py-24">
-    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-  </div>
-) : page && page.blocks.length > 0 ? (
-  <BlockRenderer blocks={page.blocks} />
-) : (
-  <FallbackContent />
-)}
+```sql
+DELETE FROM pages WHERE slug IN ('/impressum', '/data-privacy', '/datenschutz');
 ```
 
-One file changed: `src/pages/Index.tsx`
+No code changes needed — only a data cleanup in the database.
 
