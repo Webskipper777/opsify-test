@@ -9,6 +9,7 @@ import ProjectsDelivered from "@/components/ProjectsDelivered";
 import CTABlock from "@/components/CTABlock";
 import LeadGenForm from "@/components/LeadGenForm";
 import FAQ from "@/components/FAQ";
+import RichTextBlock from "@/components/RichTextBlock";
 
 const componentMap: Record<string, React.ComponentType<{ data?: Record<string, any> }>> = {
   hero: Hero,
@@ -21,6 +22,7 @@ const componentMap: Record<string, React.ComponentType<{ data?: Record<string, a
   cta: CTABlock,
   lead_form: LeadGenForm,
   faq: FAQ,
+  richtext: RichTextBlock,
 };
 
 const BlockPreview = ({ block }: { block: Block }) => {

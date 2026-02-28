@@ -9,6 +9,7 @@ import ProjectsBlockEditor from "./block-editors/ProjectsBlockEditor";
 import CTABlockEditor from "./block-editors/CTABlockEditor";
 import LeadFormBlockEditor from "./block-editors/LeadFormBlockEditor";
 import FAQBlockEditor from "./block-editors/FAQBlockEditor";
+import RichTextBlockEditor from "./block-editors/RichTextBlockEditor";
 
 const editors: Record<string, React.FC<BlockEditorProps>> = {
   hero: HeroBlockEditor,
@@ -21,6 +22,7 @@ const editors: Record<string, React.FC<BlockEditorProps>> = {
   cta: CTABlockEditor,
   lead_form: LeadFormBlockEditor,
   faq: FAQBlockEditor,
+  richtext: RichTextBlockEditor,
 };
 
 const BlockEditor = ({ block, onChange }: BlockEditorProps) => {
