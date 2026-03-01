@@ -1,56 +1,55 @@
 
 
-## План
+## Plan: 3 Improvements
 
-### 1. История изменений настроек шрифтов
+### 1. Submissions column order matches form field order
 
-Создадим таблицу `settings_versions` (по аналогии с `page_versions`) и добавим UI для просмотра и восстановления предыдущих настроек.
+**Problem**: `FormSubmissions` collects column names from `Set` (random order). Need to use `form_fields` table order.
 
-**База данных:**
-- Новая таблица `settings_versions` с полями: `id`, `settings_data` (JSONB — снимок всех полей шрифтов), `created_at`, `label` (опционально).
-- RLS-политика: чтение и запись только для admin.
+**Changes in `src/pages/admin/FormSubmissions.tsx`**:
+- Fetch `form_fields` ordered by `sort_order` alongside submissions
+- Use `form_fields` labels as ordered column keys instead of `allKeys` from `Set`
+- Show ALL fields (not just first 4), with horizontal scroll
+- For array values (like multi_select), join with `"; "`
 
-**Логика:**
-- При каждом нажатии "Save Settings" перед обновлением сохранять текущие настройки как версию в `settings_versions`.
-- На странице Settings добавить кнопку "Version History", открывающую диалог со списком версий (дата + значения) и кнопкой "Restore" — по аналогии с `VersionHistoryDialog`.
+### 2. Logo upload in Header editor + auto-favicon
 
-### 2. Кастомные шрифты для каждой секции
+**Changes in `src/pages/admin/HeaderEditor.tsx`**:
+- Add a "Logo & Favicon" card above Navigation Items
+- Use existing `ImageUpload` component to upload logo to `site_settings.logo_url`
+- On logo save, also update `site_settings.favicon_url` with same URL (browser will use it)
+- Update `index.html` dynamically: in `src/App.tsx` or `Index.tsx`, add a `useEffect` that sets `document.querySelector('link[rel="icon"]').href` from `site_settings.favicon_url`
 
-Да, это возможно. Каждый блок уже хранит данные в JSONB-поле `data`. Достаточно добавить в `data` блока опциональные поля типографики.
+### 3. Unpublished pages show 404
 
-**Подход:**
-- В каждый block editor добавить раскрывающуюся секцию "Typography Override" (Collapsible) с полями: font_family, font_size_title, font_size_subtitle (только те, что релевантны данному блоку).
-- Если поля пустые — используются глобальные настройки из `site_settings`. Если заполнены — переопределяют глобальные.
-- В `BlockRenderer` / в каждом компоненте секции применять inline-стили из `block.data` с фолбэком на глобальные.
-- Не требует изменений в БД — всё хранится в существующем JSONB.
+**Problem**: Routes like `/data-privacy`, `/datenschutz`, `/impressum` are hardcoded in `App.tsx` and always accessible.
 
-**Изменяемые файлы:**
-- Новая миграция для `settings_versions`
-- `src/pages/admin/SettingsPage.tsx` — сохранение версий + кнопка истории
-- Новый компонент `SettingsVersionDialog.tsx`
-- `src/components/admin/block-editors/types.ts` — добавить типы для typography override
-- Создать общий компонент `TypographyOverrideEditor.tsx` — переиспользуемая секция для всех block editors
-- Каждый block editor — добавить `<TypographyOverrideEditor>`
-- `src/components/BlockRenderer.tsx` — передавать typography overrides в секции
-- Компоненты секций (Hero, Services, etc.) — применять кастомные стили
+**Approach**: Convert hardcoded routes to a single dynamic `DynamicPage` component that uses `usePageContent(slug)`. If `page` is `null` (unpublished or missing), redirect to 404.
 
-### Технические детали
+**Changes**:
+- Create `src/pages/DynamicPage.tsx` — generic page that reads slug from URL, calls `usePageContent`, shows 404 if not published
+- In `App.tsx`, replace hardcoded `/impressum`, `/data-privacy`, `/datenschutz` routes with `<Route path="/:slug" element={<DynamicPage />} />` (before the `*` catch-all)
+- Keep fallback content in `DynamicPage` for known slugs (impressum, data-privacy, datenschutz) when no CMS data exists but page IS published
+
+### Technical details
 
 ```text
-settings_versions
-├── id (uuid, PK)
-├── settings_data (jsonb) — snapshot of font_family + font_size_*
-├── created_at (timestamptz, default now())
-└── label (text, nullable)
+FormSubmissions changes:
+- Add useQuery for form_fields (sort_order)
+- orderedKeys = formFields.map(f => f.label)
+- Replace allKeys usage with orderedKeys
+- Array values → .join("; ")
 
-Block data typography override (stored in block.data):
-{
-  "title": "...",
-  ...existing fields...,
-  "typography": {            // optional
-    "font_family": "Poppins",
-    "font_size_title": "3rem"
-  }
-}
+HeaderEditor changes:
+- Add Card with ImageUpload for logo_url
+- On save: update site_settings.logo_url + favicon_url
+- In App.tsx: useEffect to update <link rel="icon"> from settings
+
+Routing changes:
+App.tsx routes:
+  / → Index
+  /admin/* → admin routes
+  /:slug → DynamicPage (checks is_published)
+  * → NotFound
 ```
 
