@@ -1,36 +1,40 @@
 
 
-## Plan: Full testimonial management in Projects block editor
+## Plan: Webhook for form submissions to Telegram
 
-Currently the ProjectsBlockEditor shows testimonials as a single text field, but the actual data structure has `text`, `initials`, `name`, and `role`. We also need to support an optional photo.
+Both Make.com and n8n work equally well for this — it's just a webhook URL that receives JSON. The simplest approach: add a `webhook_url` field to `site_settings`, and POST form data to it on every submission. This way you can use Make.com, n8n, or any other automation tool — just paste the webhook URL in admin settings.
 
-### Changes in `src/components/admin/block-editors/ProjectsBlockEditor.tsx`
+### 1. Add `webhook_url` column to `site_settings`
 
-Replace the single "Testimonial" textarea (line 80) with a collapsible testimonial section containing:
-- **Quote text** (Textarea)
-- **Photo** (ImageUpload) — optional avatar/photo URL stored in `testimonial.photo`
-- **Initials** (Input) — used as fallback when no photo
-- **Name** (Input)
-- **Role / Position** (Input)
+Migration: `ALTER TABLE site_settings ADD COLUMN webhook_url text DEFAULT '';`
 
-### Changes in `src/components/ProjectsDelivered.tsx`
+### 2. Add Webhook URL field to Settings page
 
-Update the `ProjectCard` testimonial section (lines 64-76) to:
-- Show `testimonial.photo` as an `<img>` in the avatar circle if available
-- Fall back to `testimonial.initials` text when no photo
+In `src/pages/admin/SettingsPage.tsx`:
+- Add `webhook_url` to form state
+- Add a new Card "Integrations" with an Input for "Webhook URL (Make.com / n8n)" and a save button
+- Save webhook_url to site_settings alongside other settings
 
-### Data structure
+### 3. POST form data to webhook on submission
 
-Each project's `testimonial` will be:
-```json
+In both `src/components/LeadGenForm.tsx` and `src/components/BookingDialog.tsx`:
+- After successful `form_submissions` insert, fetch `site_settings.webhook_url`
+- If webhook_url is set, POST form data as JSON to it (fire-and-forget, don't block the user)
+- Catch errors silently (webhook failure shouldn't affect user experience)
+
+### Technical details
+
+```text
+Webhook POST body:
 {
-  "text": "Quote...",
-  "photo": "https://...",  // optional, new field
-  "initials": "YL",
-  "name": "Yevhen L.",
-  "role": "Founder"
+  "submitted_at": "2026-03-01T...",
+  "fields": { "First Name": "...", "Email": "...", ... }
 }
-```
 
-No database changes needed — everything is stored in the existing JSONB `data` field of blocks.
+LeadGenForm / BookingDialog change:
+  after insert success → fetch webhook_url → POST if set
+
+SettingsPage change:
+  new "Integrations" card with webhook_url input
+```
 
