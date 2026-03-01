@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
+import TypographyOverrideEditor from "../TypographyOverrideEditor";
 
 interface FAQItem {
   question: string;
@@ -40,6 +41,7 @@ const FAQBlockEditor = ({ block, onChange }: BlockEditorProps) => {
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("items", [...items, { question: "", answer: "", visible: true }])}><Plus className="h-4 w-4 mr-1" /> Add Q&A</Button>
+      <TypographyOverrideEditor typography={d.typography} onChange={(t) => set("typography", t)} />
     </div>
   );
 };

@@ -12,6 +12,12 @@ const Hero = ({ data }: HeroProps) => {
   const ctaText = data?.cta_text ?? "Book Free Audit";
   const secondaryCtaText = data?.secondary_cta_text ?? "View Cases";
   const secondaryCtaAnchor = data?.secondary_cta_anchor ?? "#reviews";
+  const typo = data?.typography ?? {};
+
+  const titleStyle: React.CSSProperties = {};
+  if (typo.font_size_title) titleStyle.fontSize = typo.font_size_title;
+  const subtitleStyle: React.CSSProperties = {};
+  if (typo.font_size_subtitle) subtitleStyle.fontSize = typo.font_size_subtitle;
 
   return (
     <section className="relative py-16 md:py-24 overflow-hidden">
@@ -23,7 +29,7 @@ const Hero = ({ data }: HeroProps) => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Content */}
           <div className="animate-fade-in">
-            <h1 className="section-title mb-6">
+            <h1 className="section-title mb-6" style={titleStyle}>
               {title ? (
                 <span dangerouslySetInnerHTML={{ __html: title }} />
               ) : (
@@ -34,7 +40,7 @@ const Hero = ({ data }: HeroProps) => {
                 </>
               )}
             </h1>
-            <p className="section-subtitle mb-6 md:mb-10">{subtitle}</p>
+            <p className="section-subtitle mb-6 md:mb-10" style={subtitleStyle}>{subtitle}</p>
             <div className="flex flex-wrap gap-4">
               <BookingDialog>
                 <Button size="lg">

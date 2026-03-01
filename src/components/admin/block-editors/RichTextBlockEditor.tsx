@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { BlockEditorProps } from "./types";
 import { Button } from "@/components/ui/button";
 import { Bold, Italic, List, ListOrdered, Heading2, Heading3, Link as LinkIcon, Undo, Redo } from "lucide-react";
+import TypographyOverrideEditor from "../TypographyOverrideEditor";
 
 const MenuBar = ({ editor }: { editor: any }) => {
   if (!editor) return null;
@@ -64,6 +65,11 @@ const RichTextBlockEditor = ({ block, onChange }: BlockEditorProps) => {
           className="prose prose-sm max-w-none p-3 min-h-[200px] focus-within:outline-none [&_.tiptap]:outline-none [&_.tiptap]:min-h-[200px] [&_a]:text-primary [&_a]:underline"
         />
       </div>
+      <TypographyOverrideEditor
+        typography={d.typography}
+        onChange={(t) => onChange({ ...d, typography: t })}
+        fields={["font_family", "font_size_normal"]}
+      />
     </div>
   );
 };
