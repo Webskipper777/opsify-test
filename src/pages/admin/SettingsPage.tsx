@@ -26,6 +26,7 @@ const SettingsPage = () => {
     font_size_normal: "1rem",
     font_size_small: "0.875rem",
   });
+  const [webhookUrl, setWebhookUrl] = useState("");
 
   const { data: settings, isLoading } = useQuery({
     queryKey: ["site-settings"],
@@ -45,6 +46,7 @@ const SettingsPage = () => {
         font_size_normal: settings.font_size_normal,
         font_size_small: settings.font_size_small,
       });
+      setWebhookUrl((settings as any).webhook_url ?? "");
     }
   }, [settings]);
 
@@ -129,6 +131,36 @@ const SettingsPage = () => {
 
           <Button onClick={() => mutation.mutate()} disabled={mutation.isPending}>
             {mutation.isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Saving...</> : "Save Settings"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Integrations</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label>Webhook URL (Make.com / n8n)</Label>
+            <Input
+              placeholder="https://hook.eu2.make.com/... or https://your-n8n.com/webhook/..."
+              value={webhookUrl}
+              onChange={(e) => setWebhookUrl(e.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">Form submissions will be POSTed as JSON to this URL.</p>
+          </div>
+          <Button
+            onClick={async () => {
+              if (!settings) return;
+              const { error } = await supabase
+                .from("site_settings")
+                .update({ webhook_url: webhookUrl, updated_at: new Date().toISOString() } as any)
+                .eq("id", settings.id);
+              if (error) toast({ title: "Error", variant: "destructive" });
+              else toast({ title: "Webhook URL saved" });
+            }}
+          >
+            Save Webhook
           </Button>
         </CardContent>
       </Card>

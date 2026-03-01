@@ -238,6 +238,7 @@ export type Database = {
           linkedin_visible: boolean
           logo_url: string | null
           updated_at: string
+          webhook_url: string
         }
         Insert: {
           favicon_url?: string | null
@@ -253,6 +254,7 @@ export type Database = {
           linkedin_visible?: boolean
           logo_url?: string | null
           updated_at?: string
+          webhook_url?: string
         }
         Update: {
           favicon_url?: string | null
@@ -268,6 +270,7 @@ export type Database = {
           linkedin_visible?: boolean
           logo_url?: string | null
           updated_at?: string
+          webhook_url?: string
         }
         Relationships: []
       }

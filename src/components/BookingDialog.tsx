@@ -11,6 +11,7 @@ import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { toast } from "@/hooks/use-toast";
 import type { CountryCode } from "libphonenumber-js";
+import { sendWebhook } from "@/lib/sendWebhook";
 
 interface BookingDialogProps { children: React.ReactNode; }
 
@@ -64,6 +65,7 @@ const BookingDialog = ({ children }: BookingDialogProps) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
       toast({ title: "Request submitted!", description: "You'll be contacted within 24 hours to schedule your consultation." });
+      sendWebhook(formValues);
       setOpen(false);
       setFormValues({});
     }
