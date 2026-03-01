@@ -9,8 +9,24 @@ import { Loader2, Trash2, Download, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
+const formatValue = (v: unknown): string => {
+  if (v == null) return "—";
+  if (Array.isArray(v)) return v.join("; ");
+  if (typeof v === "string") return v || "—";
+  return JSON.stringify(v);
+};
+
 const FormSubmissions = () => {
   const queryClient = useQueryClient();
+
+  const { data: formFields } = useQuery({
+    queryKey: ["form-fields-order"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("form_fields").select("label, sort_order").order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+  });
 
   const { data: submissions, isLoading } = useQuery({
     queryKey: ["admin-form-submissions"],
@@ -33,7 +49,9 @@ const FormSubmissions = () => {
     onError: (e) => toast.error(e.message),
   });
 
-  const allKeys = useMemo(() => {
+  const orderedKeys = useMemo(() => {
+    if (formFields?.length) return formFields.map(f => f.label);
+    // Fallback to Set-based if no form_fields
     if (!submissions?.length) return [];
     const keys = new Set<string>();
     submissions.forEach(s => {
@@ -42,17 +60,14 @@ const FormSubmissions = () => {
       }
     });
     return Array.from(keys);
-  }, [submissions]);
+  }, [formFields, submissions]);
 
   const exportCSV = () => {
     if (!submissions?.length) return;
-    const headers = ["created_at", ...allKeys];
+    const headers = ["created_at", ...orderedKeys];
     const rows = submissions.map(s => {
       const d = (s.data && typeof s.data === "object" && !Array.isArray(s.data)) ? s.data as Record<string, unknown> : {};
-      return [format(new Date(s.created_at), "yyyy-MM-dd HH:mm"), ...allKeys.map(k => {
-        const v = d[k];
-        return typeof v === "string" ? v : JSON.stringify(v ?? "");
-      })];
+      return [format(new Date(s.created_at), "yyyy-MM-dd HH:mm"), ...orderedKeys.map(k => formatValue(d[k]))];
     });
     const csv = [headers.join(","), ...rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","))].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
@@ -79,8 +94,8 @@ const FormSubmissions = () => {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Date</TableHead>
-              {allKeys.slice(0, 4).map(k => <TableHead key={k}>{k}</TableHead>)}
+              <TableHead className="whitespace-nowrap">Date</TableHead>
+              {orderedKeys.map(k => <TableHead key={k} className="whitespace-nowrap">{k}</TableHead>)}
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -90,8 +105,8 @@ const FormSubmissions = () => {
               return (
                 <TableRow key={s.id}>
                   <TableCell className="whitespace-nowrap text-sm">{format(new Date(s.created_at), "dd.MM.yyyy HH:mm")}</TableCell>
-                  {allKeys.slice(0, 4).map(k => (
-                    <TableCell key={k} className="text-sm max-w-[200px] truncate">{String(d[k] ?? "—")}</TableCell>
+                  {orderedKeys.map(k => (
+                    <TableCell key={k} className="text-sm max-w-[200px] truncate">{formatValue(d[k])}</TableCell>
                   ))}
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
@@ -101,8 +116,8 @@ const FormSubmissions = () => {
                           <DialogHeader><DialogTitle>Submission Details</DialogTitle></DialogHeader>
                           <div className="space-y-2 text-sm">
                             <p className="text-muted-foreground">{format(new Date(s.created_at), "dd.MM.yyyy HH:mm:ss")}</p>
-                            {allKeys.map(k => (
-                              <div key={k}><span className="font-medium">{k}:</span> {String(d[k] ?? "—")}</div>
+                            {orderedKeys.map(k => (
+                              <div key={k}><span className="font-medium">{k}:</span> {formatValue(d[k])}</div>
                             ))}
                           </div>
                         </DialogContent>
@@ -120,7 +135,7 @@ const FormSubmissions = () => {
               );
             })}
             {!submissions?.length && (
-              <TableRow><TableCell colSpan={allKeys.slice(0, 4).length + 2} className="text-center text-muted-foreground py-8">No submissions yet</TableCell></TableRow>
+              <TableRow><TableCell colSpan={orderedKeys.length + 2} className="text-center text-muted-foreground py-8">No submissions yet</TableCell></TableRow>
             )}
           </TableBody>
         </Table>
