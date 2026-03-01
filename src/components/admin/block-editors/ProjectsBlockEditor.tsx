@@ -11,7 +11,7 @@ interface Project {
   subtitle: string;
   description: string;
   metrics: string;
-  images: string;
+  images: string | string[];
   stack: string;
   testimonial: string;
 }
@@ -27,7 +27,11 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
   };
 
   // Parse comma-separated images into array for multi-upload
-  const getImages = (p: Project): string[] => p.images ? p.images.split(",").map(s => s.trim()).filter(Boolean) : [];
+  const getImages = (p: Project): string[] => {
+    if (Array.isArray(p.images)) return p.images.filter(Boolean);
+    if (typeof p.images === 'string' && p.images) return p.images.split(",").map(s => s.trim()).filter(Boolean);
+    return [];
+  };
   const setImages = (i: number, imgs: string[]) => setProject(i, "images", imgs.join(", "));
 
   return (
