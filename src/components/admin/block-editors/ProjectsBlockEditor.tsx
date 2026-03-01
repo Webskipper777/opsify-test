@@ -14,7 +14,7 @@ interface Project {
   metrics: string | Array<{ label?: string; value?: string }>;
   images: string | string[];
   stack: string;
-  testimonial: string | { text?: string; initials?: string; name?: string; role?: string };
+  testimonial: string | { text?: string; photo?: string; initials?: string; name?: string; role?: string };
 }
 
 const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
@@ -33,10 +33,14 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
     return "";
   };
 
-  const toTestimonialText = (testimonial: Project["testimonial"]): string => {
-    if (typeof testimonial === "string") return testimonial;
-    if (testimonial && typeof testimonial === "object") return testimonial.text ?? "";
-    return "";
+  const getTestimonial = (t: Project["testimonial"]): { text: string; photo: string; initials: string; name: string; role: string } => {
+    if (typeof t === "string") return { text: t, photo: "", initials: "", name: "", role: "" };
+    if (t && typeof t === "object") return { text: t.text ?? "", photo: t.photo ?? "", initials: t.initials ?? "", name: t.name ?? "", role: t.role ?? "" };
+    return { text: "", photo: "", initials: "", name: "", role: "" };
+  };
+  const setTestimonialField = (i: number, field: string, value: string) => {
+    const current = getTestimonial(projects[i].testimonial);
+    setProject(i, "testimonial", { ...current, [field]: value });
   };
 
   // Parse images from either array or comma-separated string
@@ -77,7 +81,16 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
           ))}
           <Button variant="outline" size="sm" onClick={() => setImages(i, [...getImages(p), ""])}><Plus className="h-4 w-4 mr-1" /> Add Image</Button>
           <Input placeholder="Stack (comma-separated)" value={p.stack} onChange={(e) => setProject(i, "stack", e.target.value)} />
-          <Textarea placeholder="Testimonial" value={toTestimonialText(p.testimonial)} onChange={(e) => setProject(i, "testimonial", e.target.value)} rows={2} />
+          <Label className="text-xs font-semibold mt-2">Testimonial</Label>
+          <Textarea placeholder="Quote text" value={getTestimonial(p.testimonial).text} onChange={(e) => setTestimonialField(i, "text", e.target.value)} rows={2} />
+          <div className="grid gap-2 sm:grid-cols-2">
+            <div><Label className="text-xs">Photo</Label><ImageUpload value={getTestimonial(p.testimonial).photo} onChange={(url) => setTestimonialField(i, "photo", url)} placeholder="Avatar photo URL…" /></div>
+            <div className="space-y-2">
+              <div><Label className="text-xs">Initials (fallback)</Label><Input placeholder="e.g. YL" value={getTestimonial(p.testimonial).initials} onChange={(e) => setTestimonialField(i, "initials", e.target.value)} /></div>
+              <div><Label className="text-xs">Name</Label><Input placeholder="Full name" value={getTestimonial(p.testimonial).name} onChange={(e) => setTestimonialField(i, "name", e.target.value)} /></div>
+              <div><Label className="text-xs">Role / Position</Label><Input placeholder="e.g. Founder" value={getTestimonial(p.testimonial).role} onChange={(e) => setTestimonialField(i, "role", e.target.value)} /></div>
+            </div>
+          </div>
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("projects", [...projects, { title: "", subtitle: "", description: "", metrics: "", images: "", stack: "", testimonial: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Project</Button>
