@@ -65,8 +65,12 @@ const ProjectCard = ({ project }: { project: any }) => (
       <div className="mt-auto pt-6 border-t border-white/10">
         <i className="ri-double-quotes-l text-2xl text-accent mb-3 block" />
         <p className="italic text-sm leading-relaxed text-foreground mb-4 font-medium">{project.testimonial.text}</p>
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-accent" style={{ backgroundColor: "hsl(262 40% 25%)" }}>{project.testimonial.initials}</div>
+          <div className="flex items-center gap-3">
+          {project.testimonial.photo ? (
+            <img src={project.testimonial.photo} alt={project.testimonial.name} className="w-10 h-10 rounded-full object-cover" />
+          ) : (
+            <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-accent" style={{ backgroundColor: "hsl(262 40% 25%)" }}>{project.testimonial.initials}</div>
+          )}
           <div>
             <h4 className="text-[15px] font-semibold text-foreground">{project.testimonial.name}</h4>
             <p className="text-[13px] text-muted-foreground">{project.testimonial.role}</p>
