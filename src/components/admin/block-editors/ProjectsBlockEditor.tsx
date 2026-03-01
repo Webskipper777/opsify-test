@@ -10,23 +10,35 @@ interface Project {
   title: string;
   subtitle: string;
   description: string;
-  metrics: string;
+  metrics: string | Array<{ label?: string; value?: string }>;
   images: string | string[];
   stack: string;
-  testimonial: string;
+  testimonial: string | { text?: string; initials?: string; name?: string; role?: string };
 }
 
 const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
   const d = block.data;
-  const projects: Project[] = d.projects ?? [];
+  const projects: Project[] = Array.isArray(d.projects) ? d.projects : [];
   const set = (key: string, value: any) => onChange({ ...d, [key]: value });
-  const setProject = (i: number, key: string, value: string) => {
+  const setProject = (i: number, key: string, value: any) => {
     const copy = [...projects];
     copy[i] = { ...copy[i], [key]: value };
     set("projects", copy);
   };
 
-  // Parse comma-separated images into array for multi-upload
+  const toMetricsText = (metrics: Project["metrics"]): string => {
+    if (typeof metrics === "string") return metrics;
+    if (Array.isArray(metrics)) return metrics.map((m) => [m?.label, m?.value].filter(Boolean).join(": ")).filter(Boolean).join(", ");
+    return "";
+  };
+
+  const toTestimonialText = (testimonial: Project["testimonial"]): string => {
+    if (typeof testimonial === "string") return testimonial;
+    if (testimonial && typeof testimonial === "object") return testimonial.text ?? "";
+    return "";
+  };
+
+  // Parse images from either array or comma-separated string
   const getImages = (p: Project): string[] => {
     if (Array.isArray(p.images)) return p.images.filter(Boolean);
     if (typeof p.images === 'string' && p.images) return p.images.split(",").map(s => s.trim()).filter(Boolean);
@@ -49,7 +61,7 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
           </div>
           <Input placeholder="Subtitle" value={p.subtitle} onChange={(e) => setProject(i, "subtitle", e.target.value)} />
           <Textarea placeholder="Description" value={p.description} onChange={(e) => setProject(i, "description", e.target.value)} rows={2} />
-          <Input placeholder="Metrics (comma-separated)" value={p.metrics} onChange={(e) => setProject(i, "metrics", e.target.value)} />
+          <Input placeholder="Metrics (comma-separated)" value={toMetricsText(p.metrics)} onChange={(e) => setProject(i, "metrics", e.target.value)} />
           <Label className="text-xs">Images</Label>
           {getImages(p).map((img, j) => (
             <ImageUpload
@@ -64,7 +76,7 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
           ))}
           <Button variant="outline" size="sm" onClick={() => setImages(i, [...getImages(p), ""])}><Plus className="h-4 w-4 mr-1" /> Add Image</Button>
           <Input placeholder="Stack (comma-separated)" value={p.stack} onChange={(e) => setProject(i, "stack", e.target.value)} />
-          <Textarea placeholder="Testimonial" value={p.testimonial} onChange={(e) => setProject(i, "testimonial", e.target.value)} rows={2} />
+          <Textarea placeholder="Testimonial" value={toTestimonialText(p.testimonial)} onChange={(e) => setProject(i, "testimonial", e.target.value)} rows={2} />
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("projects", [...projects, { title: "", subtitle: "", description: "", metrics: "", images: "", stack: "", testimonial: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Project</Button>
