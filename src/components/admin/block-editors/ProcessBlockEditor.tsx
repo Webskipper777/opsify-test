@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const ProcessBlockEditor = ({ block, onChange }: BlockEditorProps) => {
   const d = block.data;
@@ -30,7 +31,7 @@ const ProcessBlockEditor = ({ block, onChange }: BlockEditorProps) => {
             <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => set("steps", steps.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4" /></Button>
           </div>
           <Textarea placeholder="Description" value={step.description} onChange={(e) => setStep(i, "description", e.target.value)} rows={2} />
-          <Input placeholder="Image URL" value={step.image} onChange={(e) => setStep(i, "image", e.target.value)} />
+          <ImageUpload value={step.image} onChange={(url) => setStep(i, "image", url)} placeholder="Image URL" />
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("steps", [...steps, { number: String(steps.length + 1), title: "", description: "", image: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Step</Button>

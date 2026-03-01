@@ -128,6 +128,38 @@ export type Database = {
         }
         Relationships: []
       }
+      page_versions: {
+        Row: {
+          content: Json
+          id: string
+          label: string | null
+          page_id: string
+          published_at: string
+        }
+        Insert: {
+          content?: Json
+          id?: string
+          label?: string | null
+          page_id: string
+          published_at?: string
+        }
+        Update: {
+          content?: Json
+          id?: string
+          label?: string | null
+          page_id?: string
+          published_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "page_versions_page_id_fkey"
+            columns: ["page_id"]
+            isOneToOne: false
+            referencedRelation: "pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pages: {
         Row: {
           admin_name: string

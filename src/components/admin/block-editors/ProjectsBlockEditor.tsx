@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 interface Project {
   title: string;
@@ -25,6 +26,10 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
     set("projects", copy);
   };
 
+  // Parse comma-separated images into array for multi-upload
+  const getImages = (p: Project): string[] => p.images ? p.images.split(",").map(s => s.trim()).filter(Boolean) : [];
+  const setImages = (i: number, imgs: string[]) => setProject(i, "images", imgs.join(", "));
+
   return (
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -41,7 +46,19 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
           <Input placeholder="Subtitle" value={p.subtitle} onChange={(e) => setProject(i, "subtitle", e.target.value)} />
           <Textarea placeholder="Description" value={p.description} onChange={(e) => setProject(i, "description", e.target.value)} rows={2} />
           <Input placeholder="Metrics (comma-separated)" value={p.metrics} onChange={(e) => setProject(i, "metrics", e.target.value)} />
-          <Input placeholder="Image URLs (comma-separated)" value={p.images} onChange={(e) => setProject(i, "images", e.target.value)} />
+          <Label className="text-xs">Images</Label>
+          {getImages(p).map((img, j) => (
+            <ImageUpload
+              key={j}
+              value={img}
+              onChange={(url) => {
+                const imgs = getImages(p);
+                if (url) { imgs[j] = url; } else { imgs.splice(j, 1); }
+                setImages(i, imgs);
+              }}
+            />
+          ))}
+          <Button variant="outline" size="sm" onClick={() => setImages(i, [...getImages(p), ""])}><Plus className="h-4 w-4 mr-1" /> Add Image</Button>
           <Input placeholder="Stack (comma-separated)" value={p.stack} onChange={(e) => setProject(i, "stack", e.target.value)} />
           <Textarea placeholder="Testimonial" value={p.testimonial} onChange={(e) => setProject(i, "testimonial", e.target.value)} rows={2} />
         </div>
