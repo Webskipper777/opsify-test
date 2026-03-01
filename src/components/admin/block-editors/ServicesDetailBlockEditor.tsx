@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
+import TypographyOverrideEditor from "../TypographyOverrideEditor";
 
 interface ServiceGroup {
   title: string;
@@ -53,6 +54,7 @@ const ServicesDetailBlockEditor = ({ block, onChange }: BlockEditorProps) => {
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("groups", [...groups, { title: "", accent: "", items: [""] }])}><Plus className="h-4 w-4 mr-1" /> Add Group</Button>
+      <TypographyOverrideEditor typography={d.typography} onChange={(t) => set("typography", t)} />
     </div>
   );
 };

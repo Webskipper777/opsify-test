@@ -25,13 +25,28 @@ const blockMap: Record<string, React.ComponentType<{ data?: Record<string, any> 
   richtext: RichTextBlock,
 };
 
+const buildTypographyStyle = (typography?: Record<string, any>): React.CSSProperties => {
+  if (!typography) return {};
+  const style: React.CSSProperties = {};
+  if (typography.font_family) style.fontFamily = `"${typography.font_family}", sans-serif`;
+  return style;
+};
+
 const BlockRenderer = ({ blocks }: { blocks: Block[] }) => {
   return (
     <>
       {blocks.map((block) => {
         const Component = blockMap[block.type];
         if (!Component) return null;
-        return <Component key={block.id} data={block.data} />;
+        const typoStyle = buildTypographyStyle(block.data?.typography);
+        const hasTypo = Object.keys(typoStyle).length > 0;
+        return hasTypo ? (
+          <div key={block.id} style={typoStyle}>
+            <Component data={block.data} />
+          </div>
+        ) : (
+          <Component key={block.id} data={block.data} />
+        );
       })}
     </>
   );

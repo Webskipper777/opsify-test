@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
 import ImageUpload from "@/components/admin/ImageUpload";
+import TypographyOverrideEditor from "../TypographyOverrideEditor";
 
 const ProcessBlockEditor = ({ block, onChange }: BlockEditorProps) => {
   const d = block.data;
@@ -35,6 +36,7 @@ const ProcessBlockEditor = ({ block, onChange }: BlockEditorProps) => {
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("steps", [...steps, { number: String(steps.length + 1), title: "", description: "", image: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Step</Button>
+      <TypographyOverrideEditor typography={d.typography} onChange={(t) => set("typography", t)} />
     </div>
   );
 };

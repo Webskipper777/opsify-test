@@ -202,6 +202,27 @@ export type Database = {
         }
         Relationships: []
       }
+      settings_versions: {
+        Row: {
+          created_at: string
+          id: string
+          label: string | null
+          settings_data: Json
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label?: string | null
+          settings_data?: Json
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string | null
+          settings_data?: Json
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           favicon_url: string | null

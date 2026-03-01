@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
+import TypographyOverrideEditor from "../TypographyOverrideEditor";
 
 const ServicesBlockEditor = ({ block, onChange }: BlockEditorProps) => {
   const d = block.data;
@@ -30,6 +31,7 @@ const ServicesBlockEditor = ({ block, onChange }: BlockEditorProps) => {
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("items", [...cards, { icon: "", title: "", description: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Card</Button>
+      <TypographyOverrideEditor typography={d.typography} onChange={(t) => set("typography", t)} />
     </div>
   );
 };

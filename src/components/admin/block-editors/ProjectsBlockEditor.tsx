@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
 import { BlockEditorProps } from "./types";
 import ImageUpload from "@/components/admin/ImageUpload";
+import TypographyOverrideEditor from "../TypographyOverrideEditor";
 
 interface Project {
   title: string;
@@ -80,6 +81,7 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => set("projects", [...projects, { title: "", subtitle: "", description: "", metrics: "", images: "", stack: "", testimonial: "" }])}><Plus className="h-4 w-4 mr-1" /> Add Project</Button>
+      <TypographyOverrideEditor typography={d.typography} onChange={(t) => set("typography", t)} />
     </div>
   );
 };
