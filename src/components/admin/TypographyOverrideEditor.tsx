@@ -7,7 +7,7 @@ import { ChevronDown, Type } from "lucide-react";
 import { useState } from "react";
 
 const FONT_OPTIONS = [
-  "", "Inter", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Raleway",
+  "__default__", "Inter", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Raleway",
   "Nunito", "Source Sans Pro", "PT Sans", "Work Sans", "DM Sans",
   "Plus Jakarta Sans", "Outfit", "Space Grotesk", "Manrope", "Figtree", "Geist",
 ];
@@ -54,11 +54,11 @@ const TypographyOverrideEditor = ({
           {fields.includes("font_family") && (
             <div className="space-y-1">
               <Label className="text-xs">Font Family</Label>
-              <Select value={t.font_family ?? ""} onValueChange={(v) => set("font_family", v)}>
+              <Select value={t.font_family || "__default__"} onValueChange={(v) => set("font_family", v === "__default__" ? "" : v)}>
                 <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Global default" /></SelectTrigger>
                 <SelectContent>
                   {FONT_OPTIONS.map((f) => (
-                    <SelectItem key={f} value={f}>{f || "— Global default —"}</SelectItem>
+                    <SelectItem key={f} value={f}>{f === "__default__" ? "— Global default —" : f}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
