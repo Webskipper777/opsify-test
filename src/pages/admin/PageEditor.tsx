@@ -8,12 +8,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Loader2, ArrowLeft, Plus, ChevronUp, ChevronDown, Trash2, Save, Globe, Eye, EyeOff } from "lucide-react";
+import { Loader2, ArrowLeft, Plus, ChevronUp, ChevronDown, Trash2, Save, Globe, Eye, EyeOff, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Block, BLOCK_TYPES } from "@/components/admin/block-editors/types";
 import BlockEditor from "@/components/admin/BlockEditor";
 import BlockPreview from "@/components/admin/BlockPreview";
 import { Json } from "@/integrations/supabase/types";
+import VersionHistoryDialog from "@/components/admin/VersionHistoryDialog";
 
 const PageEditor = () => {
   const { id } = useParams<{ id: string }>();
@@ -27,6 +28,7 @@ const PageEditor = () => {
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [dirty, setDirty] = useState(false);
   const [previewBlockId, setPreviewBlockId] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const { data: page, isLoading } = useQuery({
     queryKey: ["admin-page", id],
@@ -73,6 +75,18 @@ const PageEditor = () => {
 
   const publishMutation = useMutation({
     mutationFn: async () => {
+      // Save version snapshot first (count existing to generate label)
+      const { count } = await supabase
+        .from("page_versions" as any)
+        .select("*", { count: "exact", head: true })
+        .eq("page_id", id!);
+      const label = `v${(count ?? 0) + 1}`;
+      await supabase.from("page_versions" as any).insert({
+        page_id: id,
+        content: blocks as unknown as Json,
+        label,
+      });
+
       const { error } = await supabase
         .from("pages")
         .update({
@@ -89,6 +103,7 @@ const PageEditor = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-page", id] });
       queryClient.invalidateQueries({ queryKey: ["admin-pages"] });
+      queryClient.invalidateQueries({ queryKey: ["page-versions", id] });
       setDirty(false);
       toast({ title: "Published!" });
     },
@@ -152,6 +167,9 @@ const PageEditor = () => {
             {publishMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Globe className="h-4 w-4 mr-1" />}
             Publish
           </Button>
+          <Button variant="outline" size="sm" onClick={() => setHistoryOpen(true)}>
+            <Clock className="h-4 w-4 mr-1" /> History
+          </Button>
         </div>
       </div>
 
@@ -206,6 +224,18 @@ const PageEditor = () => {
           </Select>
         </div>
       </div>
+
+      {id && (
+        <VersionHistoryDialog
+          open={historyOpen}
+          onOpenChange={setHistoryOpen}
+          pageId={id}
+          onRestore={(content) => {
+            setBlocks(content as unknown as Block[]);
+            setDirty(true);
+          }}
+        />
+      )}
     </div>
   );
 };
