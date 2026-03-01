@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
 
@@ -9,6 +9,7 @@ interface ProtectedRouteProps {
 
 const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const [state, setState] = useState<"loading" | "authorized" | "unauthorized">("loading");
+  const location = useLocation();
 
   useEffect(() => {
     const check = async () => {
@@ -41,7 +42,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   }
 
   if (state === "unauthorized") {
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to={`/admin/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
   }
 
   return <>{children}</>;
