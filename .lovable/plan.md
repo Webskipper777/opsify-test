@@ -1,62 +1,29 @@
 
+Цель: восстановить доступ к нужной странице и убрать путаницу с URL.
 
-## Plan: Version History + Image Upload
+Что уже проверено:
+- Ссылка `.../admin/pages/<id>` — это не главная страница сайта, а защищённая страница редактора в админке.
+- По этому preview-URL сначала открывается экран авторизации Lovable (доступ к превью), а не сразу ваше приложение.
+- Страница с id `9cfce2b3-ad00-4dda-828c-bff6197e6706` в базе существует (это Home), и маршрут в коде для неё настроен.
 
-### 1. Version History (Rollback)
+Короткий план:
+1. Проверить правильный входной URL
+   - Для сайта: `/`
+   - Для админки: `/admin/login`
+   - В редактор страницы (`/admin/pages/:id`) заходить только после входа в админку.
+2. Проверить контекст входа
+   - Открывать preview-ссылку в том же аккаунте Lovable, где проект доступен.
+   - Если открывать ссылку отдельно/в инкогнито, сначала пройти вход Lovable, потом вход в админку.
+3. Проверить права администратора
+   - Убедиться, что вход выполнен под пользователем с ролью admin.
+   - Если роль/сессия не подтверждается, будет редирект обратно на `/admin/login`.
+4. (Если нужно доработать UX) Запланировать улучшение авторизации deep-link
+   - Сохранять целевой путь при редиректе на логин и после входа возвращать пользователя сразу на `/admin/pages/<id>`, а не на dashboard.
 
-**Database migration** — create `page_versions` table:
+Технические детали:
+- Защита админки работает через `ProtectedRoute` + серверную проверку роли (`has_role`), поэтому прямой вход по `/admin/pages/:id` без валидной сессии и роли блокируется корректно.
+- Внешняя preview-ссылка защищена самой платформой Lovable; это отдельный уровень доступа до загрузки приложения.
+- Маршрут страницы Home по указанному `id` существует, значит проблема не в удалённой странице, а в цепочке авторизации/точке входа.
 
-```sql
-CREATE TABLE public.page_versions (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  page_id uuid NOT NULL REFERENCES public.pages(id) ON DELETE CASCADE,
-  content jsonb NOT NULL DEFAULT '[]',
-  label text,
-  published_at timestamptz NOT NULL DEFAULT now()
-);
-
-ALTER TABLE public.page_versions ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Admins can manage versions"
-  ON public.page_versions FOR ALL
-  USING (has_role(auth.uid(), 'admin'::app_role))
-  WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-```
-
-**`PageEditor.tsx` changes:**
-- Import `Clock` icon and Dialog components
-- Add `historyOpen` state
-- In `publishMutation.mutationFn`, after successful publish, insert current blocks into `page_versions` with auto-label (`v1`, `v2`... based on count)
-- Add "History" button next to Save/Publish
-- Dialog lists versions (date + label), each with a "Restore" button that loads content into `blocks` state and marks dirty
-- Admin reviews restored content and can save/publish as usual
-
----
-
-### 3. Image Upload to Storage
-
-**New component: `src/components/admin/ImageUpload.tsx`**
-- Shows current image as thumbnail (if URL exists) or placeholder
-- "Upload" button triggers `<input type="file" accept="image/*">`
-- On file select: uploads to `site-assets` bucket at path `page-images/{uuid}.{ext}`
-- Returns public URL via `supabase.storage.from('site-assets').getPublicUrl()`
-- Calls `onUpload(publicUrl)` callback
-- Also keeps a text input for pasting external URLs manually
-- Shows upload progress/loading state
-
-**Integration in block editors:**
-- **`ProcessBlockEditor.tsx`** — replace `<Input placeholder="Image URL">` with `<ImageUpload>` for each step's image field
-- **`ProjectsBlockEditor.tsx`** — replace `<Input placeholder="Image URLs">` with `<ImageUpload>` (supporting multiple images, comma-separated public URLs)
-
----
-
-### Files summary
-
-| Change | File |
-|--------|------|
-| DB migration | `page_versions` table + RLS |
-| Version history UI | `src/pages/admin/PageEditor.tsx` |
-| Image upload component | `src/components/admin/ImageUpload.tsx` (new) |
-| Use ImageUpload | `src/components/admin/block-editors/ProcessBlockEditor.tsx` |
-| Use ImageUpload | `src/components/admin/block-editors/ProjectsBlockEditor.tsx` |
-
+Критерий успеха:
+- Вы открываете `/admin/login`, входите, и после этого страница `/admin/pages/9cfce2b3-ad00-4dda-828c-bff6197e6706` открывается без редиректа назад.
