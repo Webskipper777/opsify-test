@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Loader2, Trash2, Download, Eye } from "lucide-react";
+import { Loader2, Trash2, Download, Eye, Send } from "lucide-react";
 import { toast } from "sonner";
+import { sendWebhook } from "@/lib/sendWebhook";
 import { format } from "date-fns";
 
 const formatValue = (v: unknown): string => {
@@ -122,6 +123,7 @@ const FormSubmissions = () => {
                           </div>
                         </DialogContent>
                       </Dialog>
+                      <Button variant="ghost" size="icon" className="h-7 w-7" title="Send to webhook" onClick={async () => { await sendWebhook(d); toast.success("Sent to webhook"); }}><Send className="h-3 w-3" /></Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7 text-destructive"><Trash2 className="h-3 w-3" /></Button></AlertDialogTrigger>
                         <AlertDialogContent>
