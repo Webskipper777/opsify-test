@@ -1,40 +1,17 @@
 
 
-## Plan: Webhook for form submissions to Telegram
+## Plan: Resend submission via webhook from admin
 
-Both Make.com and n8n work equally well for this — it's just a webhook URL that receives JSON. The simplest approach: add a `webhook_url` field to `site_settings`, and POST form data to it on every submission. This way you can use Make.com, n8n, or any other automation tool — just paste the webhook URL in admin settings.
+Add a "Send to webhook" button for each submission row in the FormSubmissions table.
 
-### 1. Add `webhook_url` column to `site_settings`
+### Changes in `src/pages/admin/FormSubmissions.tsx`
 
-Migration: `ALTER TABLE site_settings ADD COLUMN webhook_url text DEFAULT '';`
-
-### 2. Add Webhook URL field to Settings page
-
-In `src/pages/admin/SettingsPage.tsx`:
-- Add `webhook_url` to form state
-- Add a new Card "Integrations" with an Input for "Webhook URL (Make.com / n8n)" and a save button
-- Save webhook_url to site_settings alongside other settings
-
-### 3. POST form data to webhook on submission
-
-In both `src/components/LeadGenForm.tsx` and `src/components/BookingDialog.tsx`:
-- After successful `form_submissions` insert, fetch `site_settings.webhook_url`
-- If webhook_url is set, POST form data as JSON to it (fire-and-forget, don't block the user)
-- Catch errors silently (webhook failure shouldn't affect user experience)
+- Import `sendWebhook` from `@/lib/sendWebhook`
+- Add a new icon button (e.g. `Send` from lucide-react) next to the Eye and Trash buttons in each row
+- On click, call `sendWebhook(d)` where `d` is the submission's data object, and show a toast "Sent to webhook"
+- The button should be disabled if no webhook URL is configured (can check via a simple query or just fire-and-forget with a toast)
 
 ### Technical details
 
-```text
-Webhook POST body:
-{
-  "submitted_at": "2026-03-01T...",
-  "fields": { "First Name": "...", "Email": "...", ... }
-}
-
-LeadGenForm / BookingDialog change:
-  after insert success → fetch webhook_url → POST if set
-
-SettingsPage change:
-  new "Integrations" card with webhook_url input
-```
+Single file change. The `sendWebhook` utility already fetches the webhook URL from `site_settings` and POSTs the data. We just need to wire it to a button in the actions column.
 
