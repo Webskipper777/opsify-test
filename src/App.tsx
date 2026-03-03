@@ -11,6 +11,7 @@ import AdminLogin from "./pages/AdminLogin";
 import ResetPassword from "./pages/ResetPassword";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./components/admin/AdminLayout";
+import CookieBanner from "./components/CookieBanner";
 import Dashboard from "./pages/admin/Dashboard";
 import SettingsPage from "./pages/admin/SettingsPage";
 import HeaderEditor from "./pages/admin/HeaderEditor";
@@ -69,6 +70,7 @@ const App = () => (
           <Route path="/:slug" element={<DynamicPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <CookieBanner />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
