@@ -45,11 +45,11 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
 
   // Parse images from either array or comma-separated string
   const getImages = (p: Project): string[] => {
-    if (Array.isArray(p.images)) return p.images.filter(Boolean);
-    if (typeof p.images === 'string' && p.images) return p.images.split(",").map(s => s.trim()).filter(Boolean);
+    if (Array.isArray(p.images)) return p.images;
+    if (typeof p.images === 'string' && p.images) return p.images.split(",").map(s => s.trim());
     return [];
   };
-  const setImages = (i: number, imgs: string[]) => setProject(i, "images", imgs.join(", "));
+  const setImages = (i: number, imgs: string[]) => setProject(i, "images", imgs);
 
   return (
     <div className="space-y-3">
