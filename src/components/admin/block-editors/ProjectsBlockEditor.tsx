@@ -69,15 +69,19 @@ const ProjectsBlockEditor = ({ block, onChange }: BlockEditorProps) => {
           <Input placeholder="Metrics (comma-separated)" value={toMetricsText(p.metrics)} onChange={(e) => setProject(i, "metrics", e.target.value)} />
           <Label className="text-xs">Images</Label>
           {getImages(p).map((img, j) => (
-            <ImageUpload
-              key={j}
-              value={img}
-              onChange={(url) => {
-                const imgs = getImages(p);
-                if (url) { imgs[j] = url; } else { imgs.splice(j, 1); }
-                setImages(i, imgs);
-              }}
-            />
+            <div key={j} className="flex items-start gap-1">
+              <div className="flex-1">
+                <ImageUpload
+                  value={img}
+                  onChange={(url) => {
+                    const imgs = [...getImages(p)];
+                    imgs[j] = url;
+                    setImages(i, imgs);
+                  }}
+                />
+              </div>
+              <Button variant="ghost" size="icon" className="h-9 w-9 shrink-0 mt-0.5" onClick={() => { const imgs = [...getImages(p)]; imgs.splice(j, 1); setImages(i, imgs); }}><Trash2 className="h-4 w-4" /></Button>
+            </div>
           ))}
           <Button variant="outline" size="sm" onClick={() => setImages(i, [...getImages(p), ""])}><Plus className="h-4 w-4 mr-1" /> Add Image</Button>
           <Input placeholder="Stack (comma-separated)" value={p.stack} onChange={(e) => setProject(i, "stack", e.target.value)} />
