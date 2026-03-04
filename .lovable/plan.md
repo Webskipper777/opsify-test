@@ -1,33 +1,31 @@
 
+Цель: исправить сценарий в админке, где после удаления изображения в блоке Projects нельзя сразу загрузить новое.
 
-## Problem
+1) Подтвердить корневую причину
+- Сейчас удаление в `ProjectsBlockEditor` делает `splice(j, 1)`, то есть удаляет сам слот `ImageUpload`.
+- Из-за этого пропадает кнопка загрузки (она внутри слота), и пользователь воспринимает это как “нельзя загрузить после удаления”.
+- Дополнительно код местами работает с массивом по ссылке (мутация), что может давать нестабильное поведение.
 
-The `setImages` function (line 52) joins the images array into a comma-separated string. When "Add Image" appends an empty `""` entry, `getImages` immediately filters it out (`filter(Boolean)` on line 48), so the new empty `ImageUpload` slot never renders. Same issue when deleting — after splice, the re-render can't show an upload slot for a new image.
+2) Изменить логику слотов изображений в `src/components/admin/block-editors/ProjectsBlockEditor.tsx`
+- Ввести нормализацию `images` в массив строк (поддержка legacy string + array).
+- Делать обновления только иммутабельно (через копию массива).
+- В `onChange` у `ImageUpload`:
+  - если пришёл URL → записывать в текущий слот `imgs[j] = url`;
+  - если пришла пустая строка (клик по X) → не удалять слот, а очищать его: `imgs[j] = ""`.
+- Кнопка `Add Image` должна всегда добавлять новый пустой слот `""` и гарантированно показывать `ImageUpload`.
+- Добавить отдельную кнопку удаления слота (trash) рядом с каждым `ImageUpload`, чтобы пользователь мог именно удалить слот, а не только очистить URL.
 
-## Fix
+3) Защитить публичный рендер от пустых слотов
+- В `src/components/ProjectsDelivered.tsx` нормализовать `project.images` в массив и фильтровать пустые значения перед `.map(...)`.
+- Это исключит пустые `<img src="">` и визуальные артефакты, если в черновике/контенте остались пустые слоты.
 
-**File: `src/components/admin/block-editors/ProjectsBlockEditor.tsx`**
-
-Two changes:
-
-1. **`setImages`** — store images as an array instead of joining to a comma-separated string:
-   ```ts
-   const setImages = (i: number, imgs: string[]) => setProject(i, "images", imgs);
-   ```
-
-2. **`getImages`** — stop filtering out empty strings so that empty slots render the `ImageUpload` component (allowing upload/paste):
-   ```ts
-   const getImages = (p: Project): string[] => {
-     if (Array.isArray(p.images)) return p.images;
-     if (typeof p.images === 'string' && p.images) return p.images.split(",").map(s => s.trim());
-     return [];
-   };
-   ```
-
-This ensures:
-- "Add Image" creates a visible empty upload slot
-- Deleting an image still allows uploading a replacement
-- Data is stored as a proper JSON array in the database instead of a lossy comma-joined string
-
-No other files need changes — `ProjectsDelivered.tsx` already handles both array and string formats.
-
+4) Проверка после внедрения
+- В админке (Projects):
+  - удалить картинку крестиком → слот остаётся, кнопка загрузки остаётся;
+  - сразу загрузить новую в тот же слот;
+  - добавить новый слот через `Add Image`;
+  - удалить слот отдельной кнопкой удаления;
+  - сохранить и опубликовать.
+- На главной:
+  - секция Projects рендерится без ошибок;
+  - отображаются только непустые изображения.
