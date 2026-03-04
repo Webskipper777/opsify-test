@@ -50,7 +50,7 @@ const ProjectCard = ({ project }: { project: any }) => (
       ))}
     </div>
     <div className="flex gap-2 mb-5 h-[130px]">
-      {(project.images || []).map((src: string, i: number) => (
+      {(Array.isArray(project.images) ? project.images : typeof project.images === 'string' && project.images ? project.images.split(',').map((s: string) => s.trim()).filter(Boolean) : []).map((src: string, i: number) => (
         <div key={i} className="flex-1 rounded-xl overflow-hidden" style={{ backgroundColor: "hsl(262 50% 18%)" }}>
           <img src={src} alt="" className="w-full h-full object-cover opacity-80" loading="lazy" />
         </div>
