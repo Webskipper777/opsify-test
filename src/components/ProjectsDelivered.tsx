@@ -38,10 +38,10 @@ const defaultProjects = [
 const ProjectCard = ({ project }: { project: any }) => (
   <div className="flex-shrink-0 flex flex-col rounded-3xl border border-white/10 p-6 md:p-10" style={{ width: 320, backgroundColor: "hsl(262 60% 12%)" }}>
     <div className="mb-7">
-      <h3 className="text-2xl md:text-[32px] font-bold text-foreground leading-tight mb-1">{project.title}</h3>
-      <p className="text-lg text-muted-foreground">{project.subtitle}</p>
+      <h3 className="text-2xl md:text-[32px] font-bold text-foreground leading-tight mb-1 line-clamp-2 min-h-[3.5rem] md:min-h-[5rem]">{project.title}</h3>
+      <p className="text-lg text-muted-foreground line-clamp-1">{project.subtitle}</p>
     </div>
-    <div className="flex gap-6 mb-5 bg-white/[0.03] rounded-xl p-4">
+    <div className="flex gap-6 mb-5 bg-white/[0.03] rounded-xl p-4 min-h-[72px]">
       {(project.metrics || []).map((m: any, i: number) => (
         <div key={i} className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground uppercase tracking-wide">{m.label}</span>
@@ -56,10 +56,10 @@ const ProjectCard = ({ project }: { project: any }) => (
         </div>
       ))}
     </div>
-    <p className="text-sm leading-relaxed text-foreground/90 mb-4 min-h-[40px]">{project.description}</p>
-    <div className="flex flex-wrap gap-2 items-baseline mb-5">
+    <p className="text-sm leading-relaxed text-foreground/90 mb-4 min-h-[40px] line-clamp-2">{project.description}</p>
+    <div className="flex flex-wrap gap-2 items-baseline mb-5 min-h-[44px]">
       <span className="text-xs text-muted-foreground font-bold">Stack:</span>
-      <span className="text-[13px] text-foreground/80 leading-relaxed">{project.stack}</span>
+      <span className="text-[13px] text-foreground/80 leading-relaxed line-clamp-2">{project.stack}</span>
     </div>
     {project.testimonial && (
       <div className="mt-auto pt-6 border-t border-white/10">
