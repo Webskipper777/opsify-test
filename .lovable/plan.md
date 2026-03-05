@@ -1,22 +1,10 @@
 
 
-## Plan: Align Project Card Content to Consistent Heights
+## Plan: Fix metrics bar height for consistent image alignment
 
-**File: `src/components/ProjectsDelivered.tsx`** — changes only to the `ProjectCard` component (lines 38–82).
+**File: `src/components/ProjectsDelivered.tsx`**, line 44.
 
-### Changes
+The current `min-h-[72px]` is too small when a metric label like "PROJECT TIME" wraps to 2 lines. This pushes images down in some cards but not others.
 
-1. **Title block** (lines 40–43): Fix title to exactly 2 lines and subtitle to 1 line using `line-clamp`:
-   - `h3`: add `line-clamp-2` + fixed `min-h-[4rem]` (2 lines × 2rem line-height)
-   - `p` (subtitle): add `line-clamp-1`
-
-2. **Metrics bar** (lines 44–51): Already consistent, but add a fixed `min-h` so it stays aligned even when label text wraps differently. Use `min-h-[72px]` to accommodate 2-line labels.
-
-3. **Images row** (line 52): Already has `h-[130px]` — this is fine, images are aligned.
-
-4. **Description** (line 59): Fix to exactly 2 lines with `line-clamp-2` and a consistent `min-h-[40px]` (already has `min-h-[40px]`, just add the clamp).
-
-5. **Stack** (lines 60–63): Add `min-h-[44px]` + `line-clamp-2` on the stack text to keep it bounded.
-
-The key idea: each section gets a fixed `min-h` + `line-clamp` so all cards align horizontally regardless of content length.
+**Change:** Increase `min-h-[72px]` to `min-h-[88px]` and add `items-end` so metric values always align at the bottom regardless of label line count. This ensures the images row starts at the same vertical position across all cards.
 
