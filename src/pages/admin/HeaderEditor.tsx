@@ -40,18 +40,28 @@ const HeaderEditor = () => {
     },
   });
 
-  const logoMutation = useMutation({
-    mutationFn: async (logoUrl: string) => {
+  const faviconMutation = useMutation({
+    mutationFn: async (url: string) => {
       if (!settings?.id) return;
-      const { error } = await supabase.from("site_settings").update({
-        logo_url: logoUrl,
-        favicon_url: logoUrl,
-      }).eq("id", settings.id);
+      const { error } = await supabase.from("site_settings").update({ favicon_url: url }).eq("id", settings.id);
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["site-settings"] });
-      toast({ title: "Logo & favicon updated" });
+      toast({ title: "Favicon updated" });
+    },
+    onError: () => toast({ title: "Error updating favicon", variant: "destructive" }),
+  });
+
+  const logoMutation = useMutation({
+    mutationFn: async (url: string) => {
+      if (!settings?.id) return;
+      const { error } = await supabase.from("site_settings").update({ logo_url: url }).eq("id", settings.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["site-settings"] });
+      toast({ title: "Logo updated" });
     },
     onError: () => toast({ title: "Error updating logo", variant: "destructive" }),
   });
@@ -100,15 +110,27 @@ const HeaderEditor = () => {
     <div className="max-w-3xl space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Logo & Favicon</CardTitle>
+          <CardTitle className="text-base">Favicon & Logo</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-xs text-muted-foreground mb-3">Upload a logo — it will also be used as the browser favicon.</p>
-          <ImageUpload
-            value={settings?.logo_url ?? ""}
-            onChange={(url) => logoMutation.mutate(url)}
-            placeholder="Paste logo URL or upload…"
-          />
+          <div className="grid grid-cols-2 gap-6">
+            <div>
+              <p className="text-xs font-medium mb-2">Favicon</p>
+              <ImageUpload
+                value={settings?.favicon_url ?? ""}
+                onChange={(url) => faviconMutation.mutate(url)}
+                placeholder="Paste favicon URL or upload…"
+              />
+            </div>
+            <div>
+              <p className="text-xs font-medium mb-2">Logo</p>
+              <ImageUpload
+                value={settings?.logo_url ?? ""}
+                onChange={(url) => logoMutation.mutate(url)}
+                placeholder="Paste logo URL or upload…"
+              />
+            </div>
+          </div>
         </CardContent>
       </Card>
 
